@@ -21,7 +21,7 @@ input[type=range]{accent-color:#7a2a17;width:100%;height:32px;margin:0}
 </style>
 </head>
 <body>
-<div style="background: #1c1310; color: #ffffff; font: 500 15px/1.4 Barlow, sans-serif; text-align: center; padding: 8px 16px">Maqueta de producto. No es una oferta de inversión y no se venden tokens.</div>
+
 <div id="app"></div>
 <template id="tpl">
 <div style="min-height: 940px; background: #ffffff; color: #1c1310; font-family: Barlow, 'Arial Narrow', sans-serif; font-size: 16px; line-height: 1.45">
@@ -242,7 +242,7 @@ input[type=range]{accent-color:#7a2a17;width:100%;height:32px;margin:0}
 </main>
 </sc-if>
 
-<footer style="border-top: 1px solid #d9cfcb"><p style="max-width: 1240px; margin: 0 auto; padding: 16px 20px 28px; font-size: 14px; color: #5f504a"><b>Marco legal: <a href="https://www.impo.com.uy/bases/leyes-originales/20345-2024" target="_blank" rel="noopener">Ley 20.345</a> de activos virtuales y <a href="https://www.impo.com.uy/bases/leyes/18627-2009" target="_blank" rel="noopener">Ley 18.627</a> de mercado de valores. Supervisa el Banco Central del Uruguay. Inscripción pendiente.</b><br>Maqueta. Animales, establecimientos, saldos y costos son datos de muestra. Los precios de referencia son del mercado uruguayo de diciembre de 2026; la serie histórica es ilustrativa.</p></footer>
+<footer style="border-top: 1px solid #d9cfcb"><p style="max-width: 1240px; margin: 0 auto; padding: 16px 20px 28px; font-size: 14px; color: #5f504a"><b>Marco legal: <a href="https://www.impo.com.uy/bases/leyes-originales/20345-2024" target="_blank" rel="noopener">Ley 20.345</a> de activos virtuales y <a href="https://www.impo.com.uy/bases/leyes/18627-2009" target="_blank" rel="noopener">Ley 18.627</a> de mercado de valores. Supervisa el Banco Central del Uruguay.</b><br>Maqueta. Animales, establecimientos, saldos y costos son datos de muestra. Los precios de referencia son del mercado uruguayo de diciembre de 2026; la serie histórica es ilustrativa.</p></footer>
 </div>
 </template>
 <script>
@@ -315,7 +315,7 @@ const HERD = [
 ];
 const FARM = [['Tres Talas', 'Durazno'], ['El Ombú Chico', 'Salto'], ['La Criolla', 'Tacuarembó']], KIND = [['Hereford', 'ternero Hereford'], ['Angus', 'ternero Angus'], ['Careta', 'ternera cruza careta']];
 for (let i = 0; i < 240; i++) { const f = FARM[i % 3], k = KIND[(i * 2 + (i / 3 | 0)) % 3]; HERD.push({ id: 8401 + i, br: k[0], cat: k[1], farm: f[0], dep: f[1], in: '2026-12-24', kg0: 212 + i * 7 % 17, own: 0, sold: 0, lot: true }); }
-const PACKS = [[5, 'Primera tropa', ENTRY, 500], [25, 'Tropa', ENTRY, 2500], [100, 'Rodeo', BIG, 10000], [1, 'Sumar uno', ENTRY, 105]];
+const PACKS = [[5, 'Primera tropa', ENTRY, 500], [10, 'Tropa', ENTRY, 1000], [50, 'Rodeo chico', ENTRY, 5000], [100, 'Rodeo', BIG, 10000], [1, 'Sumar uno', ENTRY, 105]];
 const STEPS = [['Tu plata espera en el fideicomiso', 'Tropa no la puede tocar. El lote cierra el 31 de enero, o antes si se llena.'], ['Se compra el ganado', 'El fiduciario le paga al vendedor y los animales quedan a nombre del fideicomiso.'], ['Se registra y se cuenta', 'Cada caravana figura en el Ministerio. Un veterinario independiente firma el conteo.'], ['Se emiten los tokens y te tocan los tuyos', 'Recién ahora sabés qué animales son.']];
 const OLD = { id: 1956, br: 'Angus', in: '2025-05-28', kg0: 241 };
 const cap = (s) => s[0].toUpperCase() + s.slice(1);
