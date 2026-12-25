@@ -35,7 +35,7 @@ En 2025 cayeron Conexión Ganadera, República Ganadera y Grupo Larrarte. Faltab
 
 ## Los números
 
-Supuestos propios, salvo precios. Ternero de 240 kg, sale con 505 kg a los 18 meses, rendimiento 54%, gordo a US$ 5,60 en 4ª balanza y ternero a US$ 4,22 [8]. Entrada 4%, gastos de venta 2,5%, Tropa 10% de la ganancia.
+Supuestos propios, salvo precios. Ternero de 240 kg, sale con 505 kg a los 18 meses, rendimiento 54%, gordo a US$ 5,60 en 4ª balanza y ternero a US$ 4,22 [8]. Entrada 4%, gastos de venta 2,5%. La tabla que sigue usa la fórmula vieja, 10% de la ganancia para Tropa; el reparto propuesto está más abajo.
 
 | Parte del productor sobre los kilos ganados | Retorno del inversor, total en 18 meses |
 |---|---|
@@ -47,7 +47,24 @@ Supuestos propios, salvo precios. Ternero de 240 kg, sale con 505 kg a los 18 me
 
 - **El contrato con el productor define si hay empresa.** El ternero está caro en relación al gordo, así que casi todo el margen está en los kilos. Es lo primero a validar.
 - **Se empata con el gordo a US$ 4,95**, 12% abajo de hoy. A US$ 4,50 el inversor pierde 9%.
-- **Tropa gana poco por cabeza:** US$ 13 de éxito más una parte de los US$ 38 de entrada, que también pagan caravana, flete y cobertura. Con 10.000 animales la comisión de éxito son US$ 131.000 cada 18 meses. Hace falta volumen, otra línea de ingreso, o las dos.
+- **Tropa gana poco por cabeza.** Con el reparto propuesto son US$ 26 por animal, y los costos de entrada se cobran a costo. Hace falta volumen, otra línea de ingreso, o las dos.
+
+### Reparto de la ganancia: propuesta
+
+Primer 8% de ganancia sobre lo invertido para los tokens, y lo que pasa de ahí 50/50. Por animal, productor al 45%, gordo a US$ 5,60, 10.000 animales vendidos por año:
+
+| Fórmula (tokens / Tropa) | Tokens | Anual | Tropa | Ingreso anual de Tropa |
+|---|---|---|---|---|
+| 90 / 10 | US$ 118 | 7,8% | US$ 13 | US$ 131.000 |
+| 80 / 20 | US$ 105 | 7,0% | US$ 26 | US$ 262.000 |
+| 50 / 50 directo | US$ 65 | 4,4% | US$ 65 | US$ 655.000 |
+| **Primer 8%, después 50 / 50** | US$ 105 | 7,0% | US$ 26 | US$ 256.000 |
+| Primer 12%, después 50 / 50 | US$ 125 | 8,3% | US$ 6 | US$ 57.000 |
+
+- El 50/50 directo deja al inversor en 4,4% anual con riesgo de precio.
+- El primer 8% es prioridad en el reparto, no una renta. Hay que redactarlo así.
+- Si el gordo baja 10%, Tropa cobra cero. Necesita caja para aguantar un ciclo malo.
+- Ninguna de estas cuentas incluye los costos fijos de Tropa.
 
 La línea con más leverage: vender la capa de prueba (conciliación, conteo, registro) a bancos que prestan con ganado en garantía. En el caso Pasfer había 49 vacas de 3.740 prendadas al BROU [1].
 
@@ -58,6 +75,8 @@ La línea con más leverage: vender la capa de prueba (conciliación, conteo, re
 - **Sin mercado secundario en la v1.** Un mercado entre usuarios necesita su propia habilitación, y 10 tokens por animal no hacen liquidez. "Tan fácil como Bitcoin" vale para comprar y ver, no para salir. Hay que decirlo antes de cobrar.
 - **Sin renta fija, nunca.** Prometerla convierte el producto en un depósito.
 - **La emisión se frena sola** si tokens y animales vivos no coinciden.
+
+- **La blockchain protege el registro, no al animal ni a la cuenta del usuario.** Red sin elegir. Al ser un valor, el emisor necesita poder reponer tokens por pérdida de acceso u orden judicial; esa facultad se declara y cada uso queda registrado.
 
 ## Riesgos, por orden
 

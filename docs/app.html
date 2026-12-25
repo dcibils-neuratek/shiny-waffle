@@ -159,7 +159,8 @@ input[type=range]{accent-color:#7a2a17;width:100%;height:32px;margin:0}
 <div style="display: grid; grid-template-columns: minmax(0, 1fr) 90px; gap: 2px 12px; font-weight: {{r.fw}}"><span>{{r.n}}</span><span style="text-align: right; font-variant-numeric: tabular-nums">{{r.v}}</span><span style="grid-column: 1 / -1; position: relative; height: 12px; background: #f3eeec; border-radius: 3px"><span style="position: absolute; top: 0; height: 12px; border-radius: 3px; left: {{r.l}}; width: {{r.w}}; background: {{r.c}}"></span></span></div>
 </sc-for>
 </div>
-<p style="margin: 14px 0 0; font-size: 15px; color: #5f504a">Es una simulación. El precio de la carne se mueve y podés cobrar menos de lo que pusiste.</p>
+<p aria-live="polite" style="margin: 16px 0 0; font-size: 18px; font-weight: 600">{{sim.who}}</p>
+<p style="margin: 6px 0 0; font-size: 15px; color: #5f504a">El primer 8% de ganancia es de los tokens. Lo que pasa de ahí se divide mitad y mitad con Tropa. Es una simulación. El precio de la carne se mueve y podés cobrar menos de lo que pusiste.</p>
 </section>
 
 <section>
@@ -267,7 +268,7 @@ function kidsOf(a, b) {
 function draw() { const f = document.createElement('div'), v = app.renderVals(); document.getElementById('tpl').content.childNodes.forEach((n) => build(n, v, f)); kidsOf(document.getElementById('app'), f); }
 
 const DAY = 864e5, NOW = Date.UTC(2026, 11, 25), GAIN = 0.49, YIELD = 0.54, FAT = 5.6, OUT = 505;
-const PROD = 0.45, SELL = 0.025, FEE = 0.10, IN = 0.04;
+const PROD = 0.45, SELL = 0.025, FIRST = 0.08, FEE = 0.50, IN = 0.04;
 const M = ['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
 const D = (s) => Date.parse(s + 'T00:00:00Z');
 const IDX = [.90,.90,.91,.92,.93,.95,.95,.96,.95,.97,.99,1,1,1.01,1.02,1.04,1.06,1.08,1.07,1];
@@ -280,7 +281,7 @@ const idx = (t) => { const p = (t - D('2025-05-25')) / (30.44 * DAY), i = Math.m
 const live = (kg) => { const fat = FAT * YIELD, k = Math.max(180, Math.min(500, kg)); return 4.22 - (4.22 - fat) * (k - 180) / 320; };
 const kgAt = (a, t) => a.kg0 + GAIN * Math.max(0, (t - D(a.in)) / DAY);
 const cost10 = (a) => a.kg0 * live(a.kg0) * idx(D(a.in)) * (1 + IN);
-const split = (a, gross, kg, perKg) => { const prod = PROD * Math.max(0, kg - a.kg0) * perKg, exp = gross * SELL, pre = gross - prod - exp, fee = Math.max(0, pre - cost10(a)) * FEE; return { gross, prod, exp, fee, net: pre - fee }; };
+const split = (a, gross, kg, perKg) => { const prod = PROD * Math.max(0, kg - a.kg0) * perKg, exp = gross * SELL, pre = gross - prod - exp, fee = Math.max(0, pre - cost10(a) * (1 + FIRST)) * FEE; return { gross, prod, exp, fee, net: pre - fee }; };
 const nowVal = (a, t) => { const k = kgAt(a, t), i = idx(t); return split(a, k * live(k) * i, k, FAT * YIELD * i).net / 10; };
 const settle = (a, kg, p) => split(a, kg * YIELD * p, kg, YIELD * p);
 const saleT = (a) => D(a.in) + (OUT - a.kg0) / GAIN * DAY;
@@ -357,7 +358,8 @@ class Component extends DCLogic {
       setP: setN('p'), setK: setN('k'),
       sim: { p: s.p, k: s.k, pT: usd(s.p, 2), kT: s.k + ' kg', tok: usd(st.net / 10, 2),
         verdict: 'El token costó ' + usd(unit, 2) + ' al emitirse. ' + (pct < 0 ? 'Perdés ' : 'Ganás ') + num(Math.abs(pct), 1) + '% en unos ' + months + ' meses desde que entró al campo.',
-        rows: [['Venta al frigorífico', st.gross, 0, '#1c1310', 600], ['Productor: 45% de los kilos ganados', -st.prod, st.gross - st.prod, '#b98a7c', 400], ['Flete, comisión de venta e impuestos', -st.exp, st.gross - st.prod - st.exp, '#b98a7c', 400], ['Tropa: 10% de la ganancia', -st.fee, st.net, '#b98a7c', 400], ['Para los 10 tokens', st.net, 0, '#7a2a17', 600]].map(([n, v, l, c, fw]) => ({ n, v: usd(v), l: pc(l), w: pc(Math.abs(v)), c, fw })) },
+        who: st.net < c10 ? 'No hubo ganancia. Tropa cobra US$\u00a00.' : 'De ' + usd(st.net + st.fee - c10) + ' de ganancia, ' + usd(st.net - c10) + ' son de los tokens y ' + usd(st.fee) + ' de Tropa.',
+        rows: [['Venta al frigorífico', st.gross, 0, '#1c1310', 600], ['Productor: 45% de los kilos ganados', -st.prod, st.gross - st.prod, '#b98a7c', 400], ['Flete, comisión de venta e impuestos', -st.exp, st.gross - st.prod - st.exp, '#b98a7c', 400], ['Tropa: mitad de lo que pasa el 8%', -st.fee, st.net, '#b98a7c', 400], ['Para los 10 tokens', st.net, 0, '#7a2a17', 600]].map(([n, v, l, c, fw]) => ({ n, v: usd(v), l: pc(l), w: pc(Math.abs(v)), c, fw })) },
       sell: () => { const pay = st.net * a.own / 10, d = pay - a.cost; this.setState({ view: 'sold', bought: false, cash: s.cash + pay, herd: s.herd.map((x) => x.id === a.id ? { ...x, own: 0, sold: 10, cost: 0 } : x), moves: [{ t: 'Venta del #' + a.id + ', ' + a.own + (a.own === 1 ? ' token' : ' tokens'), at: NOW, v: pay }, ...s.moves],
         rc: { short: '#' + a.id, pay: usd(pay), res: 'Pusiste ' + usd(a.cost) + '. ' + (d < 0 ? 'Perdiste ' : 'Ganaste ') + usd(Math.abs(d)) + '. Ya está en tu saldo.', rows: [['Venta: ' + s.k + ' kg a ' + usd(s.p, 2) + ' en 4ª balanza', st.gross, 600], ['Productor', -st.prod, 400], ['Flete, comisión e impuestos', -st.exp, 400], ['Tropa', -st.fee, 400], ['Neto del animal', st.net, 600], ['Tus ' + a.own + ' de 10 tokens', pay, 600]].map(([n, v, fw]) => ({ n, v: usd(v), fw })) } }); },
       rc: s.rc || { short: '', pay: '', res: '', rows: [] },
