@@ -35,36 +35,34 @@ En 2025 cayeron Conexión Ganadera, República Ganadera y Grupo Larrarte. Faltab
 
 ## Los números
 
-Supuestos propios, salvo precios. Ternero de 240 kg, sale con 505 kg a los 18 meses, rendimiento 54%, gordo a US$ 5,60 en 4ª balanza y ternero a US$ 4,22 [8]. Entrada 4%, gastos de venta 2,5%. La tabla que sigue usa la fórmula vieja, 10% de la ganancia para Tropa; el reparto propuesto está más abajo.
+Supuestos propios, salvo precios y la parte del productor. Ternero de 240 kg, sale con 505 kg a los 18 meses, rendimiento 54%, gordo a US$ 5,60 en 4ª balanza y ternero a US$ 4,22 [8]. Gastos de venta 2,5%. Tropa cobra 3% al entrar, 2% por año de gestión y 20% de la ganancia.
 
-| Parte del productor sobre los kilos ganados | Retorno del inversor, total en 18 meses |
-|---|---|
-| 40% | 15,4% |
-| 45% (maqueta) | 11,8% |
-| 50% | 8,2% |
-| 55% | 4,6% |
-| 60% | 1,0% |
+**Productor al 20% de los kilos ganados.** Definido el 25 de diciembre de 2026. Falta confirmarlo con un productor que lo firme.
 
-- **El contrato con el productor define si hay empresa.** El ternero está caro en relación al gordo, así que casi todo el margen está en los kilos. Es lo primero a validar.
-- **Se empata con el gordo a US$ 4,95**, 12% abajo de hoy. A US$ 4,50 el inversor pierde 9%.
-- **Tropa gana poco por cabeza.** Con el reparto propuesto son US$ 26 por animal, y los costos de entrada se cobran a costo. Hace falta volumen, otra línea de ingreso, o las dos.
+| Parte del productor | Cobra el productor, por animal | Retorno del inversor, por año | Ingreso de Tropa, por animal |
+|---|---|---|---|
+| **20% (modelo)** | US$ 160 | 13,3% | US$ 114 |
+| 25% | US$ 200 | 11,4% | US$ 106 |
+| 30% | US$ 240 | 9,4% | US$ 98 |
+| 35% | US$ 280 | 7,5% | US$ 90 |
+| 40% | US$ 321 | 5,5% | US$ 82 |
+| 45% | US$ 361 | 3,6% | US$ 74 |
 
-### Reparto de la ganancia: propuesta
+Con el productor al 20%, según el precio del gordo:
 
-Primer 8% de ganancia sobre lo invertido para los tokens, y lo que pasa de ahí 50/50. Por animal, productor al 45%, gordo a US$ 5,60, 10.000 animales vendidos por año:
+| Gordo, por kg | De US$ 5.000 vuelven | Por año |
+|---|---|---|
+| US$ 4,20 (−25%) | 4.710 | −3,9% |
+| US$ 5,00 | 5.490 | 6,4% |
+| US$ 5,60 (hoy) | 6.030 | 13,3% |
+| US$ 6,20 | 6.570 | 19,9% |
+| US$ 7,00 (+25%) | 7.280 | 28,5% |
 
-| Fórmula (tokens / Tropa) | Tokens | Anual | Tropa | Ingreso anual de Tropa |
-|---|---|---|---|---|
-| 90 / 10 | US$ 118 | 7,8% | US$ 13 | US$ 131.000 |
-| 80 / 20 | US$ 105 | 7,0% | US$ 26 | US$ 262.000 |
-| 50 / 50 directo | US$ 65 | 4,4% | US$ 65 | US$ 655.000 |
-| **Primer 8%, después 50 / 50** | US$ 105 | 7,0% | US$ 26 | US$ 256.000 |
-| Primer 12%, después 50 / 50 | US$ 125 | 8,3% | US$ 6 | US$ 57.000 |
-
-- El 50/50 directo deja al inversor en 4,4% anual con riesgo de precio.
-- El primer 8% es prioridad en el reparto, no una renta. Hay que redactarlo así.
-- Si el gordo baja 10%, Tropa cobra cero. Necesita caja para aguantar un ciclo malo.
-- Ninguna de estas cuentas incluye los costos fijos de Tropa.
+- **El contrato con el productor define si hay empresa.** Cada 5 puntos que se lleva le sacan unos 2 puntos por año al inversor.
+- **US$ 160 por animal son unos US$ 9 por mes.** Con eso el productor paga pasto, sanidad y trabajo. Si no le cierra, el modelo no existe.
+- **Se empata con el gordo a US$ 4,46**, 20% abajo de hoy.
+- **Tropa con volumen:** 10.000 animales vendidos por año son unos US$ 1,1 millones, antes de costos fijos.
+- **La mortandad no está descontada.** Cada 1% de animales que se pierden baja el retorno unos 0,7 puntos por año.
 
 La línea con más leverage: vender la capa de prueba (conciliación, conteo, registro) a bancos que prestan con ganado en garantía. En el caso Pasfer había 49 vacas de 3.740 prendadas al BROU [1].
 
@@ -80,7 +78,7 @@ La línea con más leverage: vender la capa de prueba (conciliación, conteo, re
 
 ## Riesgos, por orden
 
-1. Unit economics: el productor no acepta 45%.
+1. Unit economics: el productor no acepta 20%.
 2. Acceso a datos del SNIG. El portal funciona con usuario y clave del titular del DICOSE; no encontré API ni consulta pública por caravana. Con el fideicomiso como titular se resuelve lo propio. Mostrarlo en vivo a terceros requiere acuerdo con el MGAP.
 3. Tiempo y costo de estructurar con fiduciario y BCU.
 4. Reputación de la categoría.
