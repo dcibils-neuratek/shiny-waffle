@@ -280,7 +280,7 @@ function kidsOf(a, b) {
 function draw() { const f = document.createElement('div'), v = app.renderVals(); document.getElementById('tpl').content.childNodes.forEach((n) => build(n, v, f)); kidsOf(document.getElementById('app'), f); }
 
 const DAY = 864e5, NOW = Date.UTC(2026, 11, 25), GAIN = 0.49, YIELD = 0.54, FAT = 5.6, OUT = 505;
-const PROD = 0.45, SELL = 0.025, IN = 0.04, ENTRY = 0.03, BIG = 0.02, MGMT = 0.02, WIN = 0.20;
+const PROD = 0.20, SELL = 0.025, IN = 0.04, ENTRY = 0.03, BIG = 0.02, MGMT = 0.02, WIN = 0.20;
 const M = ['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
 const D = (s) => Date.parse(s + 'T00:00:00Z');
 const IDX = [.90,.90,.91,.92,.93,.95,.95,.96,.95,.97,.99,1,1,1.01,1.02,1.04,1.06,1.08,1.07,1];
@@ -393,7 +393,7 @@ class Component extends DCLogic {
       sim: { p: s.p, k: s.k, pT: usd(s.p, 2), kT: s.k + ' kg', tok: usd(st.net / 10, 2),
         verdict: 'El token costó ' + usd(c10 / 10, 2) + ', con entrada y gestión incluidas. ' + (pct < 0 ? 'Perdés ' : 'Ganás ') + num(Math.abs(pct), 1) + '% en unos ' + months + ' meses desde que entró al campo.',
         who: 'Por el animal entero, Tropa cobra ' + usd(tin + tmg + st.win) + ': ' + usd(tin) + ' al entrar, ' + usd(tmg) + ' de gestión y ' + usd(st.win) + ' de éxito. ' + (st.net < c10 ? 'Los dueños de los tokens pierden ' + usd(c10 - st.net) + '.' : 'A los dueños de los tokens les quedan ' + usd(st.net - c10) + ' de ganancia.'),
-        rows: [['Venta al frigorífico', st.gross, 0, '#1c1310', 600], ['Productor: 45% de los kilos ganados', -st.prod, st.gross - st.prod, '#b98a7c', 400], ['Flete, comisión de venta e impuestos', -st.exp, st.gross - st.prod - st.exp, '#b98a7c', 400], ...(Math.abs(st.mg) >= 0.5 ? [[adj, -st.mg, st.gross - st.prod - st.exp - Math.max(0, st.mg), '#b98a7c', 400]] : []), ['Tropa: 20% de la ganancia', -st.win, st.net, '#b98a7c', 400], ['Para los 10 tokens', st.net, 0, '#7a2a17', 600]].map(([n, v, l, c, fw]) => ({ n, v: usd(v), l: pc(l), w: pc(Math.abs(v)), c, fw })) },
+        rows: [['Venta al frigorífico', st.gross, 0, '#1c1310', 600], ['Productor: 20% de los kilos ganados', -st.prod, st.gross - st.prod, '#b98a7c', 400], ['Flete, comisión de venta e impuestos', -st.exp, st.gross - st.prod - st.exp, '#b98a7c', 400], ...(Math.abs(st.mg) >= 0.5 ? [[adj, -st.mg, st.gross - st.prod - st.exp - Math.max(0, st.mg), '#b98a7c', 400]] : []), ['Tropa: 20% de la ganancia', -st.win, st.net, '#b98a7c', 400], ['Para los 10 tokens', st.net, 0, '#7a2a17', 600]].map(([n, v, l, c, fw]) => ({ n, v: usd(v), l: pc(l), w: pc(Math.abs(v)), c, fw })) },
       sell: () => { const pay = st.net * a.own / 10, d = pay - a.cost, after = s.herd.map((x) => x.id === a.id ? { ...x, own: 0, sold: 10, cost: 0 } : x);
         const n = s.again ? Math.floor(pay / 105) : 0, amt = n * 105;
         this.setState({ view: 'sold', bought: false, note: '', cash: s.cash + pay - amt, herd: after, pid: s.pid + 1, pend: n ? [...s.pend, { id: s.pid, n, e: ENTRY, amt, step: 0 }] : s.pend, moves: [...(n ? [{ t: 'Reinversión: al lote de enero, ' + n + (n === 1 ? ' animal' : ' animales'), at: NOW, v: -amt }] : []), { t: 'Venta del #' + a.id + ', ' + a.own + (a.own === 1 ? ' token' : ' tokens'), at: NOW, v: pay }, ...s.moves],
