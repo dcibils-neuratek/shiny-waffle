@@ -73,7 +73,9 @@ input[type=range]{accent-color:#7a2a17;width:100%;height:32px;margin:0}
 </div>
 </section>
 <section style="max-width: 1240px; margin: 0 auto; padding: 32px 20px 48px">
-<h2 style="margin: 0 0 16px; font-family: 'Barlow Condensed', Impact, sans-serif; font-size: 34px; line-height: 1.1">Tus animales</h2>
+<sc-if value="{{hasNote}}" hint-placeholder-val="{{false}}"><p role="status" style="margin: 0 0 20px; padding: 12px 16px; border-radius: 8px; background: #ffc81f; font-weight: 600">{{note}}</p></sc-if>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px 32px; margin-bottom: 16px"><h2 style="margin: 0; font-family: 'Barlow Condensed', Impact, sans-serif; font-size: 34px; line-height: 1.1">Tus animales</h2>
+<button onClick="{{flip}}" aria-pressed="{{again}}" style="min-height: 44px; padding: 8px 16px; border: 1px solid #1c1310; border-radius: 10px; background: {{againBg}}; color: #1c1310; font-size: 16px; text-align: left">Reinvertir cuando se venda: <b>{{againT}}</b></button></div>
 <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(270px, 100%), 1fr)); gap: 20px">
 <sc-for list="{{mine}}" as="a" hint-placeholder-count="4">
 <button onClick="{{a.open}}" style="text-align: left; padding: 0; border: 1px solid #d9cfcb; border-radius: 14px; background: #ffffff; color: #1c1310; overflow: hidden; font-size: 16px; line-height: 1.45">
@@ -92,6 +94,8 @@ input[type=range]{accent-color:#7a2a17;width:100%;height:32px;margin:0}
 </button>
 </sc-for>
 </div>
+<p style="margin: 20px 0 0; max-width: 760px; font-size: 15px; color: #5f504a">El valor es lo que cobrarías si el animal se vendiera hoy, con comisiones y costos ya descontados. Por eso una compra nueva arranca cerca de 10% abajo y se recupera a medida que el animal suma kilos, si el precio acompaña.</p>
+<sc-if value="{{moreMine}}" hint-placeholder-val="{{false}}"><p style="margin: 16px 0 0">{{moreMineT}}</p></sc-if>
 </section>
 </main>
 </sc-if>
@@ -99,13 +103,26 @@ input[type=range]{accent-color:#7a2a17;width:100%;height:32px;margin:0}
 <sc-if value="{{isMarket}}" hint-placeholder-val="{{false}}">
 <main style="max-width: 1240px; margin: 0 auto; padding: 28px 20px 48px">
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 16px 32px">
-<div><h1 style="margin: 0; font-family: 'Barlow Condensed', Impact, sans-serif; font-size: 44px; line-height: 1.05">Mercado</h1><p style="margin: 6px 0 0; max-width: 560px">Cada animal se divide en 10 tokens. Ya está comprado, caravaneado y en el campo antes de salir a la venta.</p></div>
+<div><h1 style="margin: 0; font-family: 'Barlow Condensed', Impact, sans-serif; font-size: 44px; line-height: 1.05">Mercado</h1><p style="margin: 6px 0 0; max-width: 560px">Comprás pedazos de animales reales. Cada uno se divide en 10 tokens. Ya está comprado, caravaneado y en el campo antes de salir a la venta. La primera compra es de cinco animales; después sumás de a uno.</p></div>
 <div style="display: flex; flex-wrap: wrap; gap: 8px 28px; font-variant-numeric: tabular-nums">
 <div><b style="font-size: 22px">US$ 5,60</b><br>novillo gordo, kg en 4ª balanza</div>
 <div><b style="font-size: 22px">US$ 4,22</b><br>ternero, kg en pie</div>
 </div>
 </div>
-<div style="display: flex; flex-wrap: wrap; gap: 8px; margin: 24px 0 16px">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 20px; margin: 28px 0 40px">
+<sc-for list="{{packs}}" as="p" hint-placeholder-count="3">
+<div style="display: flex; flex-direction: column; background: #cfe0b4; border-radius: 16px; padding: 20px">
+<div aria-hidden="true" style="display: flex; flex-wrap: wrap; align-content: flex-start; gap: {{p.gap}}; height: 56px"><sc-for list="{{p.dots}}" as="d" hint-placeholder-count="5"><span style="width: {{p.size}}; height: {{p.size}}; border-radius: 25%; background: #7a2a17"></span></sc-for></div>
+<h2 style="margin: 12px 0 0; font-family: 'Barlow Condensed', Impact, sans-serif; font-size: 34px; line-height: 1.1">{{p.n}}</h2>
+<div><b>Un décimo de {{p.n}} reales.</b> {{p.ids}}<br>{{p.fee}}</div>
+<b style="margin: 10px 0 16px; font-family: 'Barlow Condensed', Impact, sans-serif; font-size: 44px; line-height: 1">{{p.total}}</b>
+<button onClick="{{p.go}}" aria-label="{{p.label}}, paquete de {{p.n}}" style="margin-top: auto; min-height: 52px; border: 1px solid #1c1310; border-radius: 10px; background: {{p.bg}}; color: #1c1310; font-size: 17px; font-weight: 600">{{p.label}}</button>
+</div>
+</sc-for>
+</div>
+<h2 style="margin: 0; font-family: 'Barlow Condensed', Impact, sans-serif; font-size: 34px; line-height: 1.1">O elegí uno por uno</h2>
+<p style="margin: 4px 0 0">{{moreMarket}}</p>
+<div style="display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 16px">
 <sc-for list="{{filters}}" as="f" hint-placeholder-count="4">
 <button onClick="{{f.go}}" aria-pressed="{{f.on}}" style="min-height: 44px; padding: 0 16px; border-radius: 22px; border: 1px solid #7a2a17; font-size: 16px; font-weight: 500; background: {{f.bg}}; color: {{f.fg}}">{{f.name}}</button>
 </sc-for>
@@ -160,7 +177,7 @@ input[type=range]{accent-color:#7a2a17;width:100%;height:32px;margin:0}
 </sc-for>
 </div>
 <p aria-live="polite" style="margin: 16px 0 0; font-size: 18px; font-weight: 600">{{sim.who}}</p>
-<p style="margin: 6px 0 0; font-size: 15px; color: #5f504a">El primer 8% de ganancia es de los tokens. Lo que pasa de ahí se divide mitad y mitad con Tropa. Es una simulación. El precio de la carne se mueve y podés cobrar menos de lo que pusiste.</p>
+<p style="margin: 6px 0 0; font-size: 15px; color: #5f504a">La entrada ya está en el precio del token. La gestión se cobra aunque no haya ganancia. Es una simulación. El precio de la carne se mueve y podés cobrar menos de lo que pusiste.</p>
 </section>
 
 <section>
@@ -183,11 +200,12 @@ input[type=range]{accent-color:#7a2a17;width:100%;height:32px;margin:0}
 <div style="text-align: center" aria-live="polite"><b style="font-size: 28px">{{qty}}</b><br>{{share}} del animal</div>
 <button onClick="{{more}}" aria-label="Un token más" style="width: 52px; height: 52px; border-radius: 10px; border: 1px solid #1c1310; background: #ffffff; color: #1c1310; font-size: 26px">+</button>
 </div>
-<div style="display: flex; justify-content: space-between; padding: 10px 0; border-top: 1px solid #d9cfcb"><span>Costos de entrada, incluidos</span><span>{{feeIn}}</span></div>
+<div style="display: flex; justify-content: space-between; padding: 10px 0; border-top: 1px solid #d9cfcb"><span>Incluye caravana, flete y cobertura</span><span>{{feeIn}}</span></div>
+<div style="display: flex; justify-content: space-between; padding: 10px 0; border-top: 1px solid #d9cfcb"><span>Incluye entrada de Tropa, 3%</span><span>{{feeTropa}}</span></div>
 <div style="display: flex; justify-content: space-between; padding: 10px 0; border-top: 1px solid #d9cfcb"><span>Disponibles</span><span>{{an.left}} de 10</span></div>
 <div style="display: flex; justify-content: space-between; padding: 10px 0 18px; border-top: 1px solid #d9cfcb; font-size: 20px; font-weight: 600"><span>Total</span><span>{{buyTotal}}</span></div>
 <button onClick="{{buy}}" style="width: 100%; min-height: 56px; border: 0; border-radius: 10px; background: {{buyBg}}; color: #1c1310; font-size: 18px; font-weight: 600">{{buyLabel}}</button>
-<p style="margin: 12px 0 0; font-size: 15px; color: #5f504a">Se debita de tu saldo de {{cash}}. No hay salida garantizada antes de la venta del animal.</p>
+<p style="margin: 12px 0 0; font-size: 15px; color: #5f504a">Ya tenés tu tropa, así que podés sumar de a un token. Se debita de tu saldo de {{cash}}. No hay salida garantizada antes de la venta del animal.</p>
 </div>
 </sc-if>
 <sc-if value="{{isMine}}" hint-placeholder-val="{{false}}">
@@ -268,7 +286,7 @@ function kidsOf(a, b) {
 function draw() { const f = document.createElement('div'), v = app.renderVals(); document.getElementById('tpl').content.childNodes.forEach((n) => build(n, v, f)); kidsOf(document.getElementById('app'), f); }
 
 const DAY = 864e5, NOW = Date.UTC(2026, 11, 25), GAIN = 0.49, YIELD = 0.54, FAT = 5.6, OUT = 505;
-const PROD = 0.45, SELL = 0.025, FIRST = 0.08, FEE = 0.50, IN = 0.04;
+const PROD = 0.45, SELL = 0.025, IN = 0.04, ENTRY = 0.03, BIG = 0.02, MGMT = 0.02, WIN = 0.20;
 const M = ['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
 const D = (s) => Date.parse(s + 'T00:00:00Z');
 const IDX = [.90,.90,.91,.92,.93,.95,.95,.96,.95,.97,.99,1,1,1.01,1.02,1.04,1.06,1.08,1.07,1];
@@ -280,8 +298,10 @@ const dm = (t) => { const x = new Date(t); return x.getUTCDate() + ' ' + M[x.get
 const idx = (t) => { const p = (t - D('2025-05-25')) / (30.44 * DAY), i = Math.max(0, Math.min(18, Math.floor(p))), f = Math.max(0, Math.min(1, p - i)); return IDX[i] + (IDX[i + 1] - IDX[i]) * f; };
 const live = (kg) => { const fat = FAT * YIELD, k = Math.max(180, Math.min(500, kg)); return 4.22 - (4.22 - fat) * (k - 180) / 320; };
 const kgAt = (a, t) => a.kg0 + GAIN * Math.max(0, (t - D(a.in)) / DAY);
-const cost10 = (a) => a.kg0 * live(a.kg0) * idx(D(a.in)) * (1 + IN);
-const split = (a, gross, kg, perKg) => { const prod = PROD * Math.max(0, kg - a.kg0) * perKg, exp = gross * SELL, pre = gross - prod - exp, fee = Math.max(0, pre - cost10(a) * (1 + FIRST)) * FEE; return { gross, prod, exp, fee, net: pre - fee }; };
+const base10 = (a) => a.kg0 * live(a.kg0) * idx(D(a.in)) * (1 + IN);
+const cost10 = (a) => base10(a) * (1 + ENTRY);
+const paid10 = (a) => a.own && a.cost ? a.cost / a.own * 10 : cost10(a);
+const split = (a, gross, kg, perKg) => { const prod = PROD * Math.max(0, kg - a.kg0) * perKg, exp = gross * SELL, mg = base10(a) * MGMT * Math.max(0, kg - a.kg0) / GAIN / 365.25, pre = gross - prod - exp - mg, win = Math.max(0, pre - paid10(a)) * WIN; return { gross, prod, exp, mg, win, net: pre - win }; };
 const nowVal = (a, t) => { const k = kgAt(a, t), i = idx(t); return split(a, k * live(k) * i, k, FAT * YIELD * i).net / 10; };
 const settle = (a, kg, p) => split(a, kg * YIELD * p, kg, YIELD * p);
 const saleT = (a) => D(a.in) + (OUT - a.kg0) / GAIN * DAY;
@@ -298,6 +318,9 @@ const HERD = [
   { id: 8302, br: 'Hereford', cat: 'novillito Hereford', farm: 'La Criolla', dep: 'Tacuarembó', in: '2026-12-20', kg0: 268, own: 0, sold: 1 },
   { id: 8307, br: 'Careta', cat: 'novillito cruza careta', farm: 'La Criolla', dep: 'Tacuarembó', in: '2026-12-20', kg0: 274, own: 0, sold: 5 }
 ];
+const FARM = [['Tres Talas', 'Durazno'], ['El Ombú Chico', 'Salto'], ['La Criolla', 'Tacuarembó']], KIND = [['Hereford', 'ternero Hereford'], ['Angus', 'ternero Angus'], ['Careta', 'ternera cruza careta']];
+for (let i = 0; i < 240; i++) { const f = FARM[i % 3], k = KIND[(i * 2 + (i / 3 | 0)) % 3]; HERD.push({ id: 8401 + i, br: k[0], cat: k[1], farm: f[0], dep: f[1], in: '2026-12-21', kg0: 230 + i * 7 % 23, own: 0, sold: i * 3 % 9 }); }
+const PACKS = [[5, 'Primera tropa', ENTRY], [25, 'Tropa', ENTRY], [100, 'Rodeo', BIG]];
 const OLD = { id: 1956, br: 'Angus', in: '2025-05-28', kg0: 241 };
 const cap = (s) => s[0].toUpperCase() + s.slice(1);
 
@@ -308,9 +331,13 @@ class Component extends DCLogic {
     const moves = HERD.filter((a) => a.own).map((a) => ({ t: 'Compra de ' + a.own + ' tokens del #' + a.id, at: D(a.in), v: -a.own * cost10(a) / 10 }));
     moves.push({ t: 'Venta del #1956, 3 tokens', at: old, v: 3 * settle(OLD, kgAt(OLD, old), FAT * idx(old)).net / 10 });
     moves.push({ t: 'Compra de 3 tokens del #1956', at: D(OLD.in), v: -3 * cost10(OLD) / 10 });
-    this.state = { view: 'home', from: 'home', herd: HERD.map((a) => ({ ...a, cost: a.own * cost10(a) / 10 })), cash: 1240, sel: 3381, qty: 1, filter: 'Todos', p: FAT, k: OUT, hover: null, moves: moves.sort((a, b) => b.at - a.at), rc: null, bought: false };
+    this.state = { view: 'home', from: 'home', herd: HERD.map((a) => ({ ...a, cost: a.own * cost10(a) / 10 })), cash: 1240, sel: 3381, qty: 1, filter: 'Todos', p: FAT, k: OUT, hover: null, moves: moves.sort((a, b) => b.at - a.at), rc: null, bought: false, again: false, note: '' };
   }
   open(id, from) { this.setState({ view: 'animal', sel: id, from, qty: 1, p: FAT, k: OUT, bought: false }); }
+  pick(herd, n, e) {
+    const l = herd.filter((x) => x.sold < 10).sort((x, y) => (x.own > 0) - (y.own > 0)).slice(0, n), ids = new Set(l.map((x) => x.id));
+    return { n: l.length, ids, total: l.reduce((t, x) => t + base10(x) / 10 * (1 + e), 0), herd: herd.map((x) => ids.has(x.id) ? { ...x, own: x.own + 1, sold: x.sold + 1, cost: x.cost + base10(x) / 10 * (1 + e) } : x) };
+  }
   deco(a, from) {
     const v = nowVal(a, NOW) * a.own, g = v - a.cost, b = BR[a.br], kg = kgAt(a, NOW);
     return { short: '#' + a.id, tag: '858 0000 4127 ' + a.id, breed: cap(a.cat), farm: a.farm, dep: a.dep, own: a.own, coat: b[0], face: b[1], nose: b[2],
@@ -319,7 +346,7 @@ class Component extends DCLogic {
       left: 10 - a.sold, price: usd(cost10(a) / 10, 2), pips: Array.from({ length: 10 }, (_, i) => ({ c: i < 10 - a.sold ? '#7a2a17' : '#e3dad6' })), open: () => this.open(a.id, from) };
   }
   renderVals() {
-    const s = this.state, own = s.herd.filter((a) => a.own > 0), go = (view) => () => this.setState({ view, bought: false });
+    const s = this.state, own = s.herd.filter((a) => a.own > 0), go = (view) => () => this.setState({ view, bought: false, note: '' });
     const total = own.reduce((t, a) => t + nowVal(a, NOW) * a.own, 0), cost = own.reduce((t, a) => t + a.cost, 0), g = total - cost;
     const N = 52, t0 = D('2025-12-25'), pts = [];
     for (let i = 0; i <= N; i++) { const t = t0 + (NOW - t0) * i / N; let v = 0, c = 0; own.forEach((a) => { if (D(a.in) <= t) { v += nowVal(a, t) * a.own; c += a.cost; } }); pts.push({ t, v, c }); }
@@ -327,7 +354,7 @@ class Component extends DCLogic {
     const line = (k) => pts.map((p, i) => (i ? 'L' : 'M') + X(i).toFixed(2) + ' ' + Y(p[k]).toFixed(2)).join(' ');
     const valD = line('v'), h = s.hover == null ? null : pts[s.hover];
     const a = s.herd.find((x) => x.id === s.sel), an = this.deco(a, s.from), unit = cost10(a) / 10, left = 10 - a.sold;
-    const st = settle(a, s.k, s.p), c10 = cost10(a), months = Math.max(1, Math.round((s.k - a.kg0) / GAIN / 30.44)), pct = (st.net / c10 - 1) * 100;
+    const st = settle(a, s.k, s.p), c10 = paid10(a), tin = c10 - base10(a), months = Math.max(1, Math.round((s.k - a.kg0) / GAIN / 30.44)), pct = (st.net / c10 - 1) * 100;
     const pc = (v) => Math.max(0, v / st.gross * 100) + '%';
     const enough = s.cash >= unit * s.qty;
     const tr = [{ at: NOW - 6 * DAY, t: 'Peso actualizado: ' + num(kgAt(a, NOW - 6 * DAY)) + ' kg', x: 'Lectura de la caravana en balanza electrónica.', s: 'balanza del campo, auditor externo' }];
@@ -348,20 +375,26 @@ class Component extends DCLogic {
       hoverText: h ? dmy(h.t) + ': vale ' + usd(h.v) + ', pusiste ' + usd(h.c) : 'Últimos 12 meses, animales que tenés hoy',
       valD, costD: line('c'), areaD: valD + ' L 100 100 L 0 100 Z', hairD: s.hover == null ? 'M 0 0' : 'M ' + X(s.hover) + ' 0 L ' + X(s.hover) + ' 100',
       chartMove: (e) => { const r = e.currentTarget.getBoundingClientRect(), i = Math.max(0, Math.min(N, Math.round((e.clientX - r.left) / r.width * N))); if (i !== s.hover) this.setState({ hover: i }); }, chartLeave: () => this.setState({ hover: null }),
-      mine: own.map((x) => this.deco(x, 'home')),
-      market: s.herd.filter((x) => x.sold < 10 && (s.filter === 'Todos' || x.br === s.filter)).map((x) => this.deco(x, 'market')),
+      mine: own.slice(0, 8).map((x) => this.deco(x, 'home')), moreMine: own.length > 8, moreMineT: 'Y ' + (own.length - 8) + ' animales más en tu tropa.', note: s.note, hasNote: !!s.note,
+      again: s.again, againT: s.again ? 'Sí' : 'No', againBg: s.again ? '#cfe0b4' : '#ffffff', flip: () => this.setState({ again: !s.again }),
+      packs: PACKS.map(([n, name, e]) => { const q = this.pick(s.herd, n, e), ok = s.cash >= q.total, miss = Math.ceil((q.total - s.cash) / 100) * 100; return { n: n + ' animales', name, total: usd(q.total), ids: 'Te tocan ' + [...q.ids].slice(0, 5).map((x) => '#' + x).join(', ') + (q.n > 5 ? ' y ' + (q.n - 5) + ' más.' : '.'), fee: 'Entrada de Tropa: ' + e * 100 + '%', label: ok ? 'Comprar' : 'Cargar ' + usd(miss) + ' de prueba', bg: ok ? '#ffc81f' : '#ffffff',
+        dots: Array.from({ length: n }, () => ({})), size: n > 25 ? '7px' : n > 5 ? '14px' : '30px', gap: n > 25 ? '3px' : '5px',
+        go: () => ok ? this.setState({ view: 'home', cash: s.cash - q.total, herd: q.herd, note: 'Compra confirmada: ya tenés un décimo de ' + q.n + ' animales reales.', moves: [{ t: name + ': 1 token de ' + q.n + ' animales', at: NOW, v: -q.total }, ...s.moves] }) : this.setState({ cash: s.cash + miss, moves: [{ t: 'Carga de saldo de prueba', at: NOW, v: miss }, ...s.moves] }) }; }),
+      market: s.herd.filter((x) => x.sold < 10 && (s.filter === 'Todos' || x.br === s.filter)).slice(0, 8).map((x) => this.deco(x, 'market')), moreMarket: 'Hay ' + s.herd.filter((x) => x.sold < 10).length + ' animales en venta. Los paquetes eligen por vos.',
       filters: F.map((name) => ({ name, on: s.filter === name, go: () => this.setState({ filter: name }), bg: s.filter === name ? '#7a2a17' : '#ffffff', fg: s.filter === name ? '#ffffff' : '#7a2a17' })),
       an, trace, back: go(s.from), goHome: go('home'), goMarket: go('market'), canBuy: left > 0 && !s.bought, isMine: a.own > 0, justBought: s.bought,
       qty: s.qty + (s.qty === 1 ? ' token' : ' tokens'), share: s.qty * 10 + '%', less: () => this.setState({ qty: Math.max(1, s.qty - 1) }), more: () => this.setState({ qty: Math.min(left, s.qty + 1) }),
-      feeIn: usd(unit * s.qty * IN / (1 + IN), 2), buyTotal: usd(unit * s.qty, 2), buyLabel: enough ? 'Comprar' : 'Saldo insuficiente', buyBg: enough ? '#ffc81f' : '#e3dad6',
+      feeIn: usd(base10(a) / 10 * s.qty * IN / (1 + IN), 2), feeTropa: usd(base10(a) / 10 * s.qty * ENTRY, 2), buyTotal: usd(unit * s.qty, 2), buyLabel: enough ? 'Comprar' : 'Saldo insuficiente', buyBg: enough ? '#ffc81f' : '#e3dad6',
       buy: () => { if (!enough) return; const v = unit * s.qty; this.setState({ cash: s.cash - v, bought: true, qty: 1, herd: s.herd.map((x) => x.id === a.id ? { ...x, own: x.own + s.qty, sold: x.sold + s.qty, cost: x.cost + v } : x), moves: [{ t: 'Compra de ' + s.qty + (s.qty === 1 ? ' token' : ' tokens') + ' del #' + a.id, at: NOW, v: -v }, ...s.moves] }); },
       setP: setN('p'), setK: setN('k'),
       sim: { p: s.p, k: s.k, pT: usd(s.p, 2), kT: s.k + ' kg', tok: usd(st.net / 10, 2),
-        verdict: 'El token costó ' + usd(unit, 2) + ' al emitirse. ' + (pct < 0 ? 'Perdés ' : 'Ganás ') + num(Math.abs(pct), 1) + '% en unos ' + months + ' meses desde que entró al campo.',
-        who: st.net < c10 ? 'No hubo ganancia. Tropa cobra US$\u00a00.' : 'De ' + usd(st.net + st.fee - c10) + ' de ganancia, ' + usd(st.net - c10) + ' son de los tokens y ' + usd(st.fee) + ' de Tropa.',
-        rows: [['Venta al frigorífico', st.gross, 0, '#1c1310', 600], ['Productor: 45% de los kilos ganados', -st.prod, st.gross - st.prod, '#b98a7c', 400], ['Flete, comisión de venta e impuestos', -st.exp, st.gross - st.prod - st.exp, '#b98a7c', 400], ['Tropa: mitad de lo que pasa el 8%', -st.fee, st.net, '#b98a7c', 400], ['Para los 10 tokens', st.net, 0, '#7a2a17', 600]].map(([n, v, l, c, fw]) => ({ n, v: usd(v), l: pc(l), w: pc(Math.abs(v)), c, fw })) },
-      sell: () => { const pay = st.net * a.own / 10, d = pay - a.cost; this.setState({ view: 'sold', bought: false, cash: s.cash + pay, herd: s.herd.map((x) => x.id === a.id ? { ...x, own: 0, sold: 10, cost: 0 } : x), moves: [{ t: 'Venta del #' + a.id + ', ' + a.own + (a.own === 1 ? ' token' : ' tokens'), at: NOW, v: pay }, ...s.moves],
-        rc: { short: '#' + a.id, pay: usd(pay), res: 'Pusiste ' + usd(a.cost) + '. ' + (d < 0 ? 'Perdiste ' : 'Ganaste ') + usd(Math.abs(d)) + '. Ya está en tu saldo.', rows: [['Venta: ' + s.k + ' kg a ' + usd(s.p, 2) + ' en 4ª balanza', st.gross, 600], ['Productor', -st.prod, 400], ['Flete, comisión e impuestos', -st.exp, 400], ['Tropa', -st.fee, 400], ['Neto del animal', st.net, 600], ['Tus ' + a.own + ' de 10 tokens', pay, 600]].map(([n, v, fw]) => ({ n, v: usd(v), fw })) } }); },
+        verdict: 'El token costó ' + usd(c10 / 10, 2) + ', comisión de entrada incluida. ' + (pct < 0 ? 'Perdés ' : 'Ganás ') + num(Math.abs(pct), 1) + '% en unos ' + months + ' meses desde que entró al campo.',
+        who: 'Por el animal entero, Tropa cobra ' + usd(tin + st.mg + st.win) + ': ' + usd(tin) + ' al entrar, ' + usd(st.mg) + ' de gestión y ' + usd(st.win) + ' de éxito. ' + (st.net < c10 ? 'Los dueños de los tokens pierden ' + usd(c10 - st.net) + '.' : 'A los dueños de los tokens les quedan ' + usd(st.net - c10) + ' de ganancia.'),
+        rows: [['Venta al frigorífico', st.gross, 0, '#1c1310', 600], ['Productor: 45% de los kilos ganados', -st.prod, st.gross - st.prod, '#b98a7c', 400], ['Flete, comisión de venta e impuestos', -st.exp, st.gross - st.prod - st.exp, '#b98a7c', 400], ['Tropa: gestión, 2% por año', -st.mg, st.net + st.win, '#b98a7c', 400], ['Tropa: 20% de la ganancia', -st.win, st.net, '#b98a7c', 400], ['Para los 10 tokens', st.net, 0, '#7a2a17', 600]].map(([n, v, l, c, fw]) => ({ n, v: usd(v), l: pc(l), w: pc(Math.abs(v)), c, fw })) },
+      sell: () => { const pay = st.net * a.own / 10, d = pay - a.cost, after = s.herd.map((x) => x.id === a.id ? { ...x, own: 0, sold: 10, cost: 0 } : x);
+        let q = null; if (s.again) for (let n = Math.floor(pay / 90); n > 0 && !q; n--) { const t = this.pick(after, n, ENTRY); if (t.total <= pay) q = t; }
+        this.setState({ view: 'sold', bought: false, note: '', cash: s.cash + pay - (q ? q.total : 0), herd: q ? q.herd : after, moves: [...(q ? [{ t: 'Reinversión: 1 token de ' + q.n + (q.n === 1 ? ' animal' : ' animales'), at: NOW, v: -q.total }] : []), { t: 'Venta del #' + a.id + ', ' + a.own + (a.own === 1 ? ' token' : ' tokens'), at: NOW, v: pay }, ...s.moves],
+        rc: { short: '#' + a.id, pay: usd(pay), res: 'Pusiste ' + usd(a.cost) + '. ' + (d < 0 ? 'Perdiste ' : 'Ganaste ') + usd(Math.abs(d)) + (q ? '. Reinvertiste ' + usd(q.total) + ' en ' + q.n + (q.n === 1 ? ' animal nuevo' : ' animales nuevos') + '; el resto está en tu saldo.' : '. Ya está en tu saldo.'), rows: [['Venta: ' + s.k + ' kg a ' + usd(s.p, 2) + ' en 4ª balanza', st.gross, 600], ['Productor', -st.prod, 400], ['Flete, comisión e impuestos', -st.exp, 400], ['Tropa, gestión 2% por año', -st.mg, 400], ['Tropa, 20% de la ganancia', -st.win, 400], ['Neto del animal', st.net, 600], ['Tus ' + a.own + ' de 10 tokens', pay, 600]].map(([n, v, fw]) => ({ n, v: usd(v), fw })) } }); },
       rc: s.rc || { short: '', pay: '', res: '', rows: [] },
       moves: s.moves.map((m) => ({ t: m.t, d: dmy(m.at), v: (m.v < 0 ? '−' : '+') + usd(Math.abs(m.v)), c: m.v < 0 ? '#1c1310' : '#2f5d1c' }))
     };
