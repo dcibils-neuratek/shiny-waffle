@@ -24,9 +24,10 @@ En 2025 cayeron Conexión Ganadera, República Ganadera y Grupo Larrarte. Faltab
 | Circular 2507 (julio 2026), PSAV | Regula exchanges y custodia cripto. Dentons indica que excluye la actividad con valores de registro descentralizado [3] | La licencia PSAV probablemente no es la nuestra |
 | Fideicomiso financiero simplificado | Emisiones de hasta 100 M de UI según prensa de 2025 [4] | Candidato principal |
 | Fideicomiso por plataforma de financiamiento colectivo | Ya hubo una primera emisión, en Crowder [5] | El piloto más rápido, con topes por inversor |
-| Reforma de la carta orgánica del BCU (2025) | Ampliaba el control a quien capta inversión sin emitir valores [6] | No pude confirmar si se aprobó |
+| Ley 20.446, art. 693 (diciembre 2025) | Modifica la carta orgánica del BCU: controla a quien capta plata del público sin emitir valores, incluidos los patrimonios de afectación [6] | La respuesta al fraude ganadero, aprobada. Cierra el atajo del contrato de capitalización |
+| Comunicación BCU 2026/116 (junio 2026) | Declaración jurada ante la SSF antes de empezar a captar [6] | Consultar si aplica también cuando la emisión es de valores |
 
-**La cronología importa.** La ley de activos virtuales es de septiembre de 2024, anterior al colapso de enero de 2025. La respuesta al fraude ganadero fue otra: el anteproyecto de agosto de 2025. No hay una norma encontrada que diga "ahora se puede tokenizar ganado". Hay una figura para el token y un régimen para ofrecerlo, y hay que encajar en los dos.
+**Cómo encajan.** Después del colapso de enero de 2025, la Ley 20.446 cerró el vacío: con o sin emisión de valores, captar del público queda bajo el BCU. La Ley 20.345, anterior, dio la figura del token. No hay una norma específica de "ganado tokenizado", y no hace falta: hay figura, régimen de oferta y supervisor.
 
 **Qué se puede decir en público.** "Diseñado bajo la Ley 20.345, inscripción pendiente". No "regulado por el BCU" hasta tener la inscripción. En 2025 el BCU le ordenó a Fondo Ganadero Pampas frenar su publicidad y sacar la palabra "fondo" [7].
 
@@ -82,6 +83,6 @@ La línea con más leverage: vender la capa de prueba (conciliación, conteo, re
 3. [Dentons, julio 2026](https://www.dentons.com/es/insights/articles/2026/july/29/uruguay-ya-tiene-regulacion-definitiva-para-los-proveedores-de-servicios-de-activos-virtuales)
 4. [El Observador, instrumentos del BCU](https://www.elobservador.com.uy/economia-y-empresas/ahorro-publico-los-instrumentos-financiamiento-empresas-que-el-bcu-quiere-impulsar-n6013026)
 5. [Búsqueda, primer fideicomiso en plataforma](https://www.busqueda.com.uy/b-content/finanzas-colectivas-primer-fideicomiso-financiero-emitido-plataforma-digital-uruguaya-n5407893)
-6. [Subrayado, anteproyecto](https://www.subrayado.com.uy/banco-central-presento-anteproyecto-ley-al-ministerio-economia-regular-los-fondos-ganaderos-n985099), [Ámbito, medida posterior sin fecha clara](https://www.ambito.com/uruguay/el-banco-central-del-endurece-las-regulaciones-la-captacion-inversion-la-crisis-los-fondos-ganaderos-n6285874)
+6. [IMPO, Ley 20.446 art. 693](https://www.impo.com.uy/bases/leyes-originales/20446-2025/693), [BCU, comunicación 2026/116](https://www.bcu.gub.uy/Comunicados/seggco26116.pdf), [Guyer & Regules](https://www.guyer.com.uy/informes-&-noticias/bcu-publica-declaracion-jurada-para-operaciones-financieras-con-captacion-de-recursos-del-publico)
 7. [El Observador, publicidad](https://www.elobservador.com.uy/economia-y-empresas/bcu-instruyo-empresa-inversion-ganadera-dejar-hacer-publicidad-n5985659)
 8. [El Observador, mercado de diciembre 2026](https://www.elobservador.com.uy/agro/estabilizacion-del-precio-el-ganado-gordo-las-claves-del-mercado-el-cierre-del-ano-n6067673)

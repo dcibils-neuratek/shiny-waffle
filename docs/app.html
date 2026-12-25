@@ -229,7 +229,7 @@ input[type=range]{accent-color:#7a2a17;width:100%;height:32px;margin:0}
 </main>
 </sc-if>
 
-<footer style="border-top: 1px solid #d9cfcb"><p style="max-width: 1240px; margin: 0 auto; padding: 16px 20px 28px; font-size: 14px; color: #5f504a"><b>Marco legal: Ley 20.345 de activos virtuales, supervisión del Banco Central del Uruguay. Inscripción pendiente.</b><br>Maqueta. Animales, establecimientos, saldos y costos son datos de muestra. Los precios de referencia son del mercado uruguayo de diciembre de 2026; la serie histórica es ilustrativa.</p></footer>
+<footer style="border-top: 1px solid #d9cfcb"><p style="max-width: 1240px; margin: 0 auto; padding: 16px 20px 28px; font-size: 14px; color: #5f504a"><b>Marco legal: <a href="https://www.impo.com.uy/bases/leyes-originales/20345-2024" target="_blank" rel="noopener">Ley 20.345</a> de activos virtuales y <a href="https://www.impo.com.uy/bases/leyes/18627-2009" target="_blank" rel="noopener">Ley 18.627</a> de mercado de valores. Supervisa el Banco Central del Uruguay. Inscripción pendiente.</b><br>Maqueta. Animales, establecimientos, saldos y costos son datos de muestra. Los precios de referencia son del mercado uruguayo de diciembre de 2026; la serie histórica es ilustrativa.</p></footer>
 </div>
 </template>
 <script>
@@ -334,7 +334,7 @@ class Component extends DCLogic {
     tr.push({ at: D(a.in) + DAY, t: 'Se emiten 10 tokens', x: 'Valor escritural de registro descentralizado, Ley 20.345. Recién cuando el animal figura a nombre del fideicomiso.', s: 'fiduciario y registro descentralizado' },
       { at: D(a.in), t: 'Llega a ' + a.farm + ', ' + a.dep, x: 'Guía de propiedad y tránsito a nombre del fideicomiso.', s: 'SNIG, Ministerio de Ganadería' },
       { at: D(a.in) - 2 * DAY, t: 'Compra del animal', x: a.kg0 + ' kg en pie, revisado y con cobertura de mortandad.', s: 'escritorio rural y aseguradora' },
-      { at: D(a.in) - 210 * DAY, t: 'Nacimiento y caravana', x: 'Número ' + an.tag + '.', s: 'SNIG, Ministerio de Ganadería' });
+      { at: D(a.in) - 300 * DAY, t: 'Nacimiento y caravana', x: 'Número ' + an.tag + '.', s: 'SNIG, Ministerio de Ganadería' });
     const trace = tr.filter((x, i) => i || x.at > D(a.in) + DAY).sort((x, y) => y.at - x.at).map((x) => ({ ...x, d: dm(x.at) }));
     const nxt = own.length ? my(Math.min(...own.map(saleT))) : 'sin fecha';
     const setN = (k) => (e) => this.setState({ [k]: parseFloat(e.target.value) });
