@@ -16,16 +16,30 @@ a{color:#7a2a17}a:hover{color:#511a0d}
 a:focus-visible,summary:focus-visible{outline:3px solid #1d6fd1;outline-offset:2px}
 summary{cursor:pointer;min-height:44px;padding:14px 0;font-weight:600;font-size:19px}
 *{box-sizing:border-box}
+.menu{display:none}
+@media(max-width:1239px){
+.ancho{display:none!important}
+.menu{display:block}
+.menu summary{list-style:none;display:flex;align-items:center;gap:10px;min-height:44px;padding:0 16px;border-radius:10px;background:#7a2a17;color:#fff;font-size:17px;line-height:44px}
+.menu summary::-webkit-details-marker{display:none}
+.menu summary i{width:18px;height:12px;border-top:2px solid #fff;border-bottom:2px solid #fff}
+.menu .si,.menu[open] .no{display:none}.menu[open] .si{display:inline}
+.menu[open] summary i{height:0;border-bottom:0}
+.menu div{position:absolute;z-index:5;top:100%;left:0;right:0;padding:8px 24px 20px;background:#7a2a17}
+.menu div a{display:block;color:#fff;text-decoration:none;font-size:20px;font-weight:500;line-height:48px;border-bottom:1px solid #a35a45}
+.menu div a:last-child{border-bottom:0}
+}
 </style>
 </head>
 <body>
 <div style="background: #1c1310; color: #ffffff; font: 500 15px/1.4 Barlow, sans-serif; text-align: center; padding: 8px 16px">Product mockup. Not an investment offer. No tokens are being sold.</div>
 <div style="background: #ffffff; color: #1c1310; font-family: Barlow, 'Arial Narrow', sans-serif; font-size: 18px; line-height: 1.5">
 <section style="background: #cfe0b4; overflow: hidden">
-<header style="max-width: 1240px; margin: 0 auto; padding: 16px 24px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 24px">
-<b style="font-family: 'Barlow Condensed', Impact, sans-serif; font-size: 36px; line-height: 44px; color: #7a2a17">Tropa</b>
+<header style="position: relative; max-width: 1240px; margin: 0 auto; padding: 16px 24px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px clamp(12px, 5vw, 24px)">
+<b style="font-family: 'Barlow Condensed', Impact, sans-serif; font-size: 36px; line-height: 44px; color: #7a2a17; margin-right: auto">Tropa</b>
 <a href="../" lang="es" hreflang="es" style="color: #1c1310; font-weight: 600; line-height: 44px">Español</a>
-<nav aria-label="Sections" style="flex: 1 0 100%; display: flex; flex-wrap: wrap; gap: 4px 20px; line-height: 44px"><a href="#token" style="color: #1c1310">What a token is</a><a href="#ganado" style="color: #1c1310">Why cows</a><a href="#como" style="color: #1c1310">How it works</a><a href="#ciclo" style="color: #1c1310">The cycle</a><a href="#tropa" style="color: #1c1310">What Tropa does</a><a href="#seguridad" style="color: #1c1310">Security</a><a href="#ley" style="color: #1c1310">The law</a><a href="#paquetes" style="color: #1c1310">Packs</a><a href="#riesgo" style="color: #1c1310">Risk</a><a href="#numeros" style="color: #1c1310">Who earns what</a><a href="#preguntas" style="color: #1c1310">Questions</a></nav>
+<details class="menu"><summary><i></i><span class="no">Menu</span><span class="si">Close</span></summary><div><a href="#token">What a token is</a><a href="#ganado">Why cows</a><a href="#como">How it works</a><a href="#ciclo">The cycle</a><a href="#tropa">What Tropa does</a><a href="#seguridad">Security</a><a href="#ley">The law</a><a href="#paquetes">Packs</a><a href="#riesgo">Risk</a><a href="#numeros">Who earns what</a><a href="#preguntas">Questions</a></div></details>
+<nav class="ancho" aria-label="Sections" style="flex: 1 0 100%; display: flex; flex-wrap: wrap; gap: 4px 20px; line-height: 44px"><a href="#token" style="color: #1c1310">What a token is</a><a href="#como" style="color: #1c1310">How it works</a><a href="#ciclo" style="color: #1c1310">The cycle</a><a href="#ganado" style="color: #1c1310">Why cows</a><a href="#tropa" style="color: #1c1310">What Tropa does</a><a href="#seguridad" style="color: #1c1310">Security</a><a href="#ley" style="color: #1c1310">The law</a><a href="#paquetes" style="color: #1c1310">Packs</a><a href="#riesgo" style="color: #1c1310">Risk</a><a href="#numeros" style="color: #1c1310">Who earns what</a><a href="#preguntas" style="color: #1c1310">Questions</a></nav>
 </header>
 <div style="max-width: 1240px; margin: 0 auto; padding: 24px 24px 0; display: flex; flex-wrap: wrap; align-items: flex-end; gap: 24px 40px">
 <div style="flex: 1 1 440px; padding-bottom: 72px">
@@ -283,5 +297,5 @@ summary{cursor:pointer;min-height:44px;padding:14px 0;font-weight:600;font-size:
 </section>
 <footer style="background: #1c1310; color: #ffffff"><div style="max-width: 1240px; margin: 0 auto; padding: 32px 24px; font-size: 15px">Tropa. Uruguay. Product mockup: not an offer of investments or securities.</div></footer>
 </div>
-</body>
+<script>(()=>{const m=document.querySelector('.menu');if(!m)return;document.addEventListener('click',e=>{if(m.open&&(e.target.closest('.menu div a')||!m.contains(e.target)))m.open=false});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&m.open){m.open=false;m.querySelector('summary').focus()}})})()</script></body>
 </html>
