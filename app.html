@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tropa: la app</title>
+<meta name="description" content="Maqueta navegable de la app de Tropa, con datos de muestra.">
+<!-- Quitar noindex cuando la emisión esté inscripta -->
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='4' y='2' width='24' height='28' rx='5' fill='%23ffc81f'/%3E%3Ccircle cx='16' cy='9' r='3' fill='%237a2a17'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
+<style>
+body{margin:0;background:#fff}
+a{color:#7a2a17}a:hover{color:#511a0d}
+button{font-family:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #1d6fd1;outline-offset:2px}
+input[type=range]{accent-color:#7a2a17;width:100%;height:32px;margin:0}
+*{box-sizing:border-box}
+@media(max-width:920px){.caja{order:-1}}
+</style>
+</head>
+<body>
+<div style="background: #1c1310; color: #ffffff; font: 500 15px/1.4 Barlow, sans-serif; text-align: center; padding: 8px 16px">Maqueta de producto. No es una oferta de inversión y no se venden tokens.</div>
+<div id="app"></div>
+<template id="tpl">
+<div style="min-height: 940px; background: #ffffff; color: #1c1310; font-family: Barlow, 'Arial Narrow', sans-serif; font-size: 16px; line-height: 1.45">
+
+<header style="background: #7a2a17; color: #ffffff">
+<div style="max-width: 1240px; margin: 0 auto; padding: 12px 20px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 28px">
+<a href="./" style="color: #ffffff; text-decoration: none; font-family: 'Barlow Condensed', Impact, sans-serif; font-weight: 700; font-size: 32px; line-height: 44px">Tropa</a>
+<nav aria-label="Principal" style="display: flex; flex-wrap: wrap; gap: 4px; flex: 1 1 auto">
+<sc-for list="{{tabs}}" as="t" hint-placeholder-count="3">
+<button onClick="{{t.go}}" aria-pressed="{{t.on}}" style="min-height: 44px; padding: 0 14px; border: 0; border-radius: 8px; font-size: 16px; font-weight: 600; color: {{t.fg}}; background: {{t.bg}}">{{t.name}}</button>
+</sc-for>
+</nav>
+<div style="font-size: 16px">Saldo disponible <b style="font-variant-numeric: tabular-nums">{{cash}}</b></div>
+</div>
+</header>
+
+<sc-if value="{{isHome}}" hint-placeholder-val="{{true}}">
+<main>
+<section style="background: #7a2a17; color: #ffffff">
+<div style="max-width: 1240px; margin: 0 auto; padding: 20px 20px 32px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr)); gap: 28px; align-items: end">
+<div>
+<h1 style="margin: 0; font-size: 18px; font-weight: 500">Tu tropa vale hoy</h1>
+<div style="font-family: 'Barlow Condensed', Impact, sans-serif; font-weight: 700; font-size: 84px; line-height: 1; font-variant-numeric: tabular-nums">{{total}}</div>
+<p style="margin: 8px 0 0; font-size: 18px">{{gainText}}</p>
+<div style="display: flex; flex-wrap: wrap; gap: 24px; margin-top: 24px">
+<div><div style="font-family: 'Barlow Condensed', Impact, sans-serif; font-size: 30px; font-weight: 600; line-height: 1.1">{{tokCount}}</div>tokens</div>
+<div><div style="font-family: 'Barlow Condensed', Impact, sans-serif; font-size: 30px; font-weight: 600; line-height: 1.1">{{aniCount}}</div>animales</div>
+<div><div style="font-family: 'Barlow Condensed', Impact, sans-serif; font-size: 30px; font-weight: 600; line-height: 1.1">{{kgMine}}</div>son tuyos</div>
+<div><div style="font-family: 'Barlow Condensed', Impact, sans-serif; font-size: 30px; font-weight: 600; line-height: 1.1">{{nextSale}}</div>próxima venta</div>
+</div>
+<button onClick="{{goMarket}}" style="margin-top: 24px; min-height: 52px; padding: 0 28px; border: 0; border-radius: 10px; background: #ffc81f; color: #1c1310; font-size: 18px; font-weight: 600">Comprar ganado</button>
+</div>
+<div>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; min-height: 26px; font-size: 15px"><span>{{hoverText}}</span></div>
+<div onMouseMove="{{chartMove}}" onMouseLeave="{{chartLeave}}" style="position: relative; height: 220px; margin-top: 8px">
+<svg role="img" aria-label="Valor de tus animales y plata aportada, últimos doce meses" viewBox="0 0 100 100" preserveAspectRatio="none" style="position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible">
+<path d="{{areaD}}" fill="#ffc81f" fill-opacity="0.16"></path>
+<path d="{{costD}}" fill="none" stroke="#e3bdb2" stroke-width="2" stroke-dasharray="5 5" vector-effect="non-scaling-stroke"></path>
+<path d="{{valD}}" fill="none" stroke="#ffc81f" stroke-width="3" stroke-linejoin="round" vector-effect="non-scaling-stroke"></path>
+<path d="{{hairD}}" fill="none" stroke="#ffffff" stroke-width="1" vector-effect="non-scaling-stroke"></path>
+</svg>
+</div>
+<div style="display: flex; justify-content: space-between; margin-top: 8px; font-size: 14px; color: #f6dfd8"><span>dic 2025</span><span>jun 2026</span><span>hoy</span></div>
+<div style="display: flex; flex-wrap: wrap; gap: 6px 20px; margin-top: 8px; font-size: 14px">
+<span style="display: flex; align-items: center; gap: 8px"><span style="width: 20px; height: 3px; background: #ffc81f"></span>Valor de tus animales</span>
+<span style="display: flex; align-items: center; gap: 8px"><span style="width: 20px; border-top: 2px dashed #e3bdb2"></span>Lo que pusiste</span>
+</div>
+</div>
+</div>
+</section>
+<section style="max-width: 1240px; margin: 0 auto; padding: 32px 20px 48px">
+<h2 style="margin: 0 0 16px; font-family: 'Barlow Condensed', Impact, sans-serif; font-size: 34px; line-height: 1.1">Tus animales</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(270px, 100%), 1fr)); gap: 20px">
+<sc-for list="{{mine}}" as="a" hint-placeholder-count="4">
+<button onClick="{{a.open}}" style="text-align: left; padding: 0; border: 1px solid #d9cfcb; border-radius: 14px; background: #ffffff; color: #1c1310; overflow: hidden; font-size: 16px; line-height: 1.45">
+<span style="display: flex; align-items: flex-end; justify-content: space-between; gap: 8px; background: #cfe0b4; padding: 14px 16px 0">
+<svg aria-hidden="true" viewBox="0 0 120 112" style="width: 118px; height: 110px; flex: none"><path d="M38 40 C22 24 4 30 3 44 C12 58 28 56 40 50 Z M82 40 C98 24 116 30 117 44 C108 58 92 56 80 50 Z" fill="{{a.coat}}"></path><path d="M34 34 C36 16 84 16 86 34 C90 56 82 78 78 112 L42 112 C38 78 30 56 34 34 Z" fill="{{a.coat}}"></path><path d="M46 22 C52 14 68 14 74 22 C76 44 74 62 80 90 L40 90 C46 62 44 44 46 22 Z" fill="{{a.face}}"></path><circle cx="42" cy="52" r="4.5" fill="#140c0a"></circle><circle cx="78" cy="52" r="4.5" fill="#140c0a"></circle><path d="M40 92 C40 78 80 78 80 92 C82 108 72 112 60 112 C48 112 38 108 40 92 Z" fill="{{a.nose}}"></path><ellipse cx="51" cy="95" rx="4" ry="5" fill="#140c0a"></ellipse><ellipse cx="69" cy="95" rx="4" ry="5" fill="#140c0a"></ellipse><path d="M99 40 L113 40 L114 62 L98 62 Z" fill="#ffc81f"></path></svg>
+<span style="align-self: center; background: #ffc81f; border-radius: 6px; padding: 4px 10px; font-family: 'Barlow Condensed', Impact, sans-serif; font-weight: 700; font-size: 24px">{{a.short}}</span>
+</span>
+<span style="display: block; padding: 14px 16px 16px">
+<span style="display: flex; justify-content: space-between; gap: 8px; font-weight: 600"><span>{{a.breed}}</span><span>{{a.kgT}}</span></span>
+<span style="display: block; color: #5f504a; font-size: 15px">{{a.farm}}, {{a.dep}}</span>
+<span style="display: block; margin: 12px 0 6px; height: 6px; border-radius: 3px; background: #eae3e0"><span style="display: block; height: 6px; border-radius: 3px; background: #7a2a17; width: {{a.prog}}"></span></span>
+<span style="display: block; font-size: 14px; color: #5f504a">Venta estimada {{a.sale}}</span>
+<span style="display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-top: 12px"><span>{{a.own}} de 10 tokens</span><b style="font-size: 20px; font-variant-numeric: tabular-nums">{{a.val}}</b></span>
+<span style="display: block; text-align: right; font-size: 15px; font-weight: 600; color: {{a.gc}}">{{a.gainT}}</span>
+</span>
+</button>
+</sc-for>
+</div>
+</section>
+</main>
+</sc-if>
+
+<sc-if value="{{isMarket}}" hint-placeholder-val="{{false}}">
+<main style="max-width: 1240px; margin: 0 auto; padding: 28px 20px 48px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 16px 32px">
+<div><h1 style="margin: 0; font-family: 'Barlow Condensed', Impact, sans-serif; font-size: 44px; line-height: 1.05">Mercado</h1><p style="margin: 6px 0 0; max-width: 560px">Cada animal se divide en 10 tokens. Ya está comprado, caravaneado y en el campo antes de salir a la venta.</p></div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px 28px; font-variant-numeric: tabular-nums">
+<div><b style="font-size: 22px">US$ 5,60</b><br>novillo gordo, kg en 4ª balanza</div>
+<div><b style="font-size: 22px">US$ 4,22</b><br>ternero, kg en pie</div>
+</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px; margin: 24px 0 16px">
+<sc-for list="{{filters}}" as="f" hint-placeholder-count="4">
+<button onClick="{{f.go}}" aria-pressed="{{f.on}}" style="min-height: 44px; padding: 0 16px; border-radius: 22px; border: 1px solid #7a2a17; font-size: 16px; font-weight: 500; background: {{f.bg}}; color: {{f.fg}}">{{f.name}}</button>
+</sc-for>
+</div>
+<div style="border-top: 2px solid #1c1310">
+<sc-for list="{{market}}" as="a" hint-placeholder-count="6">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; padding: 16px 0; border-bottom: 1px solid #d9cfcb">
+<span style="flex: none; width: 82px; text-align: center; background: #ffc81f; border-radius: 6px; padding: 6px 0; font-family: 'Barlow Condensed', Impact, sans-serif; font-weight: 700; font-size: 24px; line-height: 1.2">{{a.short}}</span>
+<span style="flex: 2 1 200px"><b>{{a.breed}}, {{a.kgT}}</b><br><span style="color: #5f504a">{{a.farm}}, {{a.dep}}</span></span>
+<span style="flex: 1 1 130px"><span style="color: #5f504a">Venta estimada</span><br>{{a.sale}}</span>
+<span style="flex: 1 1 130px"><span style="color: #5f504a">Quedan {{a.left}} de 10</span><br><span style="display: flex; gap: 3px; margin-top: 6px"><sc-for list="{{a.pips}}" as="p" hint-placeholder-count="10"><span style="width: 9px; height: 14px; border-radius: 2px; background: {{p.c}}"></span></sc-for></span></span>
+<span style="flex: 0 1 110px; font-variant-numeric: tabular-nums"><b style="font-size: 22px">{{a.price}}</b><br><span style="color: #5f504a">por token</span></span>
+<button onClick="{{a.open}}" aria-label="Ver y comprar {{a.short}}" style="flex: none; min-height: 48px; padding: 0 24px; border: 0; border-radius: 10px; background: #7a2a17; color: #ffffff; font-size: 16px; font-weight: 600">Ver y comprar</button>
+</div>
+</sc-for>
+</div>
+</main>
+</sc-if>
+
+<sc-if value="{{isAnimal}}" hint-placeholder-val="{{false}}">
+<main>
+<section style="background: #cfe0b4">
+<div style="max-width: 1240px; margin: 0 auto; padding: 12px 20px 0; display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px 40px">
+<div style="flex: 0 0 auto">
+<button onClick="{{back}}" style="min-height: 44px; padding: 0; border: 0; background: none; color: #1c1310; font-size: 16px; font-weight: 600; text-decoration: underline">Volver</button>
+<svg aria-hidden="true" viewBox="0 0 120 112" style="display: block; width: 260px; height: 243px"><path d="M38 40 C22 24 4 30 3 44 C12 58 28 56 40 50 Z M82 40 C98 24 116 30 117 44 C108 58 92 56 80 50 Z" fill="{{an.coat}}"></path><path d="M34 34 C36 16 84 16 86 34 C90 56 82 78 78 112 L42 112 C38 78 30 56 34 34 Z" fill="{{an.coat}}"></path><path d="M46 22 C52 14 68 14 74 22 C76 44 74 62 80 90 L40 90 C46 62 44 44 46 22 Z" fill="{{an.face}}"></path><circle cx="42" cy="52" r="4.5" fill="#140c0a"></circle><circle cx="78" cy="52" r="4.5" fill="#140c0a"></circle><path d="M40 92 C40 78 80 78 80 92 C82 108 72 112 60 112 C48 112 38 108 40 92 Z" fill="{{an.nose}}"></path><ellipse cx="51" cy="95" rx="4" ry="5" fill="#140c0a"></ellipse><ellipse cx="69" cy="95" rx="4" ry="5" fill="#140c0a"></ellipse><path d="M99 40 L113 40 L114 62 L98 62 Z" fill="#ffc81f"></path></svg>
+</div>
+<div style="flex: 1 1 420px; padding-bottom: 28px">
+<h1 style="margin: 0; font-family: 'Barlow Condensed', Impact, sans-serif; font-size: 60px; line-height: 1">{{an.short}}</h1>
+<p style="margin: 6px 0 20px; font-size: 18px">{{an.breed}}. {{an.farm}}, {{an.dep}}<br>Caravana oficial {{an.tag}}</p>
+<div style="display: flex; flex-wrap: wrap; gap: 16px 36px">
+<div><div style="font-family: 'Barlow Condensed', Impact, sans-serif; font-size: 34px; font-weight: 600; line-height: 1.1">{{an.kgT}}</div>peso estimado hoy</div>
+<div><div style="font-family: 'Barlow Condensed', Impact, sans-serif; font-size: 34px; font-weight: 600; line-height: 1.1">{{an.entryT}}</div>al entrar, {{an.entryD}}</div>
+<div><div style="font-family: 'Barlow Condensed', Impact, sans-serif; font-size: 34px; font-weight: 600; line-height: 1.1">{{an.sale}}</div>venta estimada</div>
+</div>
+</div>
+</div>
+</section>
+<div style="max-width: 1240px; margin: 0 auto; padding: 32px 20px 48px; display: flex; flex-wrap: wrap; gap: 40px 56px; align-items: flex-start">
+<div style="flex: 2 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 40px">
+
+<section>
+<h2 style="margin: 0; font-family: 'Barlow Condensed', Impact, sans-serif; font-size: 34px; line-height: 1.1">Si se vende así, cobrás {{sim.tok}} por token</h2>
+<p style="margin: 6px 0 16px">{{sim.verdict}}</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr)); gap: 8px 32px">
+<div><label for="precio" style="display: flex; justify-content: space-between; gap: 8px"><span>Precio del gordo, kg</span><b>{{sim.pT}}</b></label><input id="precio" type="range" min="3.8" max="7.2" step="0.1" value="{{sim.p}}" onInput="{{setP}}" onChange="{{setP}}"></div>
+<div><label for="peso" style="display: flex; justify-content: space-between; gap: 8px"><span>Peso al vender</span><b>{{sim.kT}}</b></label><input id="peso" type="range" min="420" max="580" step="5" value="{{sim.k}}" onInput="{{setK}}" onChange="{{setK}}"></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px; margin-top: 16px">
+<sc-for list="{{sim.rows}}" as="r" hint-placeholder-count="5">
+<div style="display: grid; grid-template-columns: minmax(0, 1fr) 90px; gap: 2px 12px; font-weight: {{r.fw}}"><span>{{r.n}}</span><span style="text-align: right; font-variant-numeric: tabular-nums">{{r.v}}</span><span style="grid-column: 1 / -1; position: relative; height: 12px; background: #f3eeec; border-radius: 3px"><span style="position: absolute; top: 0; height: 12px; border-radius: 3px; left: {{r.l}}; width: {{r.w}}; background: {{r.c}}"></span></span></div>
+</sc-for>
+</div>
+<p style="margin: 14px 0 0; font-size: 15px; color: #5f504a">Es una simulación. El precio de la carne se mueve y podés cobrar menos de lo que pusiste.</p>
+</section>
+
+<section>
+<h2 style="margin: 0 0 4px; font-family: 'Barlow Condensed', Impact, sans-serif; font-size: 34px; line-height: 1.1">Historia verificable</h2>
+<p style="margin: 0 0 12px">Cada hecho muestra quién lo certifica. Tropa nunca es la única fuente.</p>
+<ol style="list-style: none; margin: 0; padding: 0">
+<sc-for list="{{trace}}" as="h" hint-placeholder-count="6">
+<li style="display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 4px 16px; padding: 14px 0; border-top: 1px solid #d9cfcb"><span style="color: #5f504a">{{h.d}}</span><span><b>{{h.t}}</b><br>{{h.x}}<br><span style="font-size: 15px; color: #2f5d1c; font-weight: 600">Certifica: {{h.s}}</span></span></li>
+</sc-for>
+</ol>
+</section>
+</div>
+
+<aside class="caja" style="flex: 1 1 320px; min-width: 0; border: 2px solid #1c1310; border-radius: 16px; padding: 22px">
+<sc-if value="{{canBuy}}" hint-placeholder-val="{{true}}">
+<div>
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px"><b style="font-family: 'Barlow Condensed', Impact, sans-serif; font-size: 40px; line-height: 1">{{an.price}}</b><span>1 token, 1/10 del animal</span></div>
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 20px 0">
+<button onClick="{{less}}" aria-label="Un token menos" style="width: 52px; height: 52px; border-radius: 10px; border: 1px solid #1c1310; background: #ffffff; color: #1c1310; font-size: 26px">−</button>
+<div style="text-align: center" aria-live="polite"><b style="font-size: 28px">{{qty}}</b><br>{{share}} del animal</div>
+<button onClick="{{more}}" aria-label="Un token más" style="width: 52px; height: 52px; border-radius: 10px; border: 1px solid #1c1310; background: #ffffff; color: #1c1310; font-size: 26px">+</button>
+</div>
+<div style="display: flex; justify-content: space-between; padding: 10px 0; border-top: 1px solid #d9cfcb"><span>Costos de entrada, incluidos</span><span>{{feeIn}}</span></div>
+<div style="display: flex; justify-content: space-between; padding: 10px 0; border-top: 1px solid #d9cfcb"><span>Disponibles</span><span>{{an.left}} de 10</span></div>
+<div style="display: flex; justify-content: space-between; padding: 10px 0 18px; border-top: 1px solid #d9cfcb; font-size: 20px; font-weight: 600"><span>Total</span><span>{{buyTotal}}</span></div>
+<button onClick="{{buy}}" style="width: 100%; min-height: 56px; border: 0; border-radius: 10px; background: {{buyBg}}; color: #1c1310; font-size: 18px; font-weight: 600">{{buyLabel}}</button>
+<p style="margin: 12px 0 0; font-size: 15px; color: #5f504a">Se debita de tu saldo de {{cash}}. No hay salida garantizada antes de la venta del animal.</p>
+</div>
+</sc-if>
+<sc-if value="{{isMine}}" hint-placeholder-val="{{false}}">
+<div>
+<sc-if value="{{justBought}}" hint-placeholder-val="{{false}}"><p role="status" style="margin: 0 0 16px; padding: 12px 14px; border-radius: 8px; background: #ffc81f; font-weight: 600">Compra confirmada. {{an.short}} ya está en tu tropa.</p></sc-if>
+<div>Tenés {{an.own}} de 10 tokens</div>
+<b style="font-family: 'Barlow Condensed', Impact, sans-serif; font-size: 48px; line-height: 1.1">{{an.val}}</b>
+<p style="margin: 0 0 16px">Pusiste {{an.costT}}. <span style="font-weight: 600; color: {{an.gc}}">{{an.gainT}}</span></p>
+<button onClick="{{sell}}" style="width: 100%; min-height: 52px; border: 0; border-radius: 10px; background: #7a2a17; color: #ffffff; font-size: 17px; font-weight: 600">Simular la venta al frigorífico</button>
+<p style="margin: 12px 0 0; font-size: 15px; color: #5f504a">Usa el precio y el peso que elegiste en la simulación y te acredita tu parte.</p>
+</div>
+</sc-if>
+</aside>
+</div>
+</main>
+</sc-if>
+
+<sc-if value="{{isSold}}" hint-placeholder-val="{{false}}">
+<main style="background: #ffc81f; min-height: 720px; display: flex; align-items: center; justify-content: center; padding: 40px 20px">
+<div role="status" style="width: 100%; max-width: 560px; background: #ffffff; border-radius: 16px; padding: 32px">
+<div style="font-size: 18px">Se vendió {{rc.short}}. Tu parte es</div>
+<h1 style="margin: 4px 0 20px; font-family: 'Barlow Condensed', Impact, sans-serif; font-size: 84px; line-height: 1">{{rc.pay}}</h1>
+<sc-for list="{{rc.rows}}" as="r" hint-placeholder-count="6">
+<div style="display: flex; justify-content: space-between; gap: 16px; padding: 10px 0; border-top: 1px solid #d9cfcb; font-weight: {{r.fw}}"><span>{{r.n}}</span><span style="font-variant-numeric: tabular-nums">{{r.v}}</span></div>
+</sc-for>
+<p style="margin: 14px 0 20px">{{rc.res}}</p>
+<button onClick="{{goHome}}" style="width: 100%; min-height: 52px; border: 0; border-radius: 10px; background: #7a2a17; color: #ffffff; font-size: 17px; font-weight: 600">Volver a mi tropa</button>
+</div>
+</main>
+</sc-if>
+
+<sc-if value="{{isMoves}}" hint-placeholder-val="{{false}}">
+<main style="max-width: 860px; margin: 0 auto; padding: 28px 20px 48px">
+<h1 style="margin: 0 0 20px; font-family: 'Barlow Condensed', Impact, sans-serif; font-size: 44px; line-height: 1.05">Movimientos</h1>
+<div style="border-top: 2px solid #1c1310">
+<sc-for list="{{moves}}" as="m" hint-placeholder-count="6">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 14px 0; border-bottom: 1px solid #d9cfcb"><span><b>{{m.t}}</b><br><span style="color: #5f504a">{{m.d}}</span></span><b style="flex: none; font-size: 20px; font-variant-numeric: tabular-nums; color: {{m.c}}">{{m.v}}</b></div>
+</sc-for>
+</div>
+</main>
+</sc-if>
+
+<footer style="border-top: 1px solid #d9cfcb"><p style="max-width: 1240px; margin: 0 auto; padding: 16px 20px 28px; font-size: 14px; color: #5f504a"><b>Marco legal: Ley 20.345 de activos virtuales, supervisión del Banco Central del Uruguay. Inscripción pendiente.</b><br>Maqueta. Animales, establecimientos, saldos y costos son datos de muestra. Los precios de referencia son del mercado uruguayo de diciembre de 2026; la serie histórica es ilustrativa.</p></footer>
+</div>
+</template>
+<script>
+// Runtime mínimo: rellena la plantilla y actualiza el DOM sin recrearlo
+class DCLogic { constructor() { this.props = {}; this.state = {}; } setState(o) { const v = this.state.view; Object.assign(this.state, o); draw(); if (this.state.view !== v) scrollTo(0, 0); } }
+const get = (s, p) => { p = p.trim(); return p === 'true' ? true : p === 'false' ? false : p.split('.').reduce((o, k) => (o == null ? undefined : o[k]), s); };
+const fill = (t, s) => t.replace(/{{(.*?)}}/g, (m, p) => get(s, p) ?? '');
+const hole = (n, a) => n.getAttribute(a).slice(2, -2);
+function build(n, s, out) {
+  if (n.nodeType === 3) { out.append(fill(n.data, s)); return; }
+  if (n.nodeType !== 1) return;
+  const kids = (sc, to) => n.childNodes.forEach((c) => build(c, sc, to));
+  if (n.localName === 'sc-if') { if (get(s, hole(n, 'value'))) kids(s, out); return; }
+  if (n.localName === 'sc-for') { get(s, hole(n, 'list')).forEach((x) => kids({ ...s, [n.getAttribute('as')]: x }, out)); return; }
+  const e = n.cloneNode(false);
+  for (const a of [...e.attributes]) {
+    if (a.name.startsWith('on')) { const f = get(s, a.value.slice(2, -2)); e.removeAttribute(a.name); e[a.name] = f; } else if (a.value.includes('{{')) e.setAttribute(a.name, fill(a.value, s));
+  }
+  kids(s, e); out.append(e);
+}
+const EV = ['onclick', 'oninput', 'onchange', 'onmousemove', 'onmouseleave'];
+function patch(a, b) {
+  if (a.nodeType === 3) { if (a.data !== b.data) a.data = b.data; return; }
+  for (const x of [...a.attributes]) if (!b.hasAttribute(x.name)) a.removeAttribute(x.name);
+  for (const x of b.attributes) if (a.getAttribute(x.name) !== x.value) a.setAttribute(x.name, x.value);
+  for (const k of EV) a[k] = b[k];
+  if (a.localName === 'input' && a !== document.activeElement) a.value = b.getAttribute('value');
+  kidsOf(a, b);
+}
+function kidsOf(a, b) {
+  const x = [...a.childNodes], y = [...b.childNodes];
+  y.forEach((n, i) => { const o = x[i]; if (!o) a.append(n); else if (o.nodeName !== n.nodeName) o.replaceWith(n); else patch(o, n); });
+  x.slice(y.length).forEach((n) => n.remove());
+}
+function draw() { const f = document.createElement('div'), v = app.renderVals(); document.getElementById('tpl').content.childNodes.forEach((n) => build(n, v, f)); kidsOf(document.getElementById('app'), f); }
+
+const DAY = 864e5, NOW = Date.UTC(2026, 11, 25), GAIN = 0.49, YIELD = 0.54, FAT = 5.6, OUT = 505;
+const PROD = 0.45, SELL = 0.025, FEE = 0.10, IN = 0.04;
+const M = ['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+const D = (s) => Date.parse(s + 'T00:00:00Z');
+const IDX = [.90,.90,.91,.92,.93,.95,.95,.96,.95,.97,.99,1,1,1.01,1.02,1.04,1.06,1.08,1.07,1];
+const num = (n, d) => { const p = Math.abs(n).toFixed(d || 0).split('.'); return p[0].replace(/\B(?=(\d{3})+(?!\d))/g, '.') + (p[1] ? ',' + p[1] : ''); };
+const usd = (n, d) => (n < 0 ? '−' : '') + 'US$\u00a0' + num(n, d);
+const my = (t) => { const x = new Date(t); return M[x.getUTCMonth()] + ' ' + x.getUTCFullYear(); };
+const dmy = (t) => { const x = new Date(t); return x.getUTCDate() + ' ' + M[x.getUTCMonth()] + ' ' + x.getUTCFullYear(); };
+const dm = (t) => { const x = new Date(t); return x.getUTCDate() + ' ' + M[x.getUTCMonth()] + ' ' + String(x.getUTCFullYear()).slice(2); };
+const idx = (t) => { const p = (t - D('2025-05-25')) / (30.44 * DAY), i = Math.max(0, Math.min(18, Math.floor(p))), f = Math.max(0, Math.min(1, p - i)); return IDX[i] + (IDX[i + 1] - IDX[i]) * f; };
+const live = (kg) => { const fat = FAT * YIELD, k = Math.max(180, Math.min(500, kg)); return 4.22 - (4.22 - fat) * (k - 180) / 320; };
+const kgAt = (a, t) => a.kg0 + GAIN * Math.max(0, (t - D(a.in)) / DAY);
+const cost10 = (a) => a.kg0 * live(a.kg0) * idx(D(a.in)) * (1 + IN);
+const split = (a, gross, kg, perKg) => { const prod = PROD * Math.max(0, kg - a.kg0) * perKg, exp = gross * SELL, pre = gross - prod - exp, fee = Math.max(0, pre - cost10(a)) * FEE; return { gross, prod, exp, fee, net: pre - fee }; };
+const nowVal = (a, t) => { const k = kgAt(a, t), i = idx(t); return split(a, k * live(k) * i, k, FAT * YIELD * i).net / 10; };
+const settle = (a, kg, p) => split(a, kg * YIELD * p, kg, YIELD * p);
+const saleT = (a) => D(a.in) + (OUT - a.kg0) / GAIN * DAY;
+const BR = { Hereford: ['#8e3b1f', '#ffffff', '#e9b3a3'], Angus: ['#241d1c', '#241d1c', '#5a4d4a'], Careta: ['#241d1c', '#ffffff', '#c9a29a'] };
+const HERD = [
+  { id: 3381, br: 'Hereford', cat: 'novillo Hereford', farm: 'La Criolla', dep: 'Tacuarembó', in: '2025-09-10', kg0: 240, own: 4, sold: 10 },
+  { id: 5120, br: 'Angus', cat: 'novillo Angus', farm: 'Tres Talas', dep: 'Durazno', in: '2026-02-12', kg0: 232, own: 3, sold: 10 },
+  { id: 6647, br: 'Careta', cat: 'vaquillona cruza careta', farm: 'La Criolla', dep: 'Tacuarembó', in: '2026-05-04', kg0: 225, own: 5, sold: 10 },
+  { id: 7093, br: 'Hereford', cat: 'novillo Hereford', farm: 'El Ombú Chico', dep: 'Salto', in: '2026-09-05', kg0: 238, own: 2, sold: 10 },
+  { id: 8214, br: 'Hereford', cat: 'ternero Hereford', farm: 'Tres Talas', dep: 'Durazno', in: '2026-12-18', kg0: 241, own: 0, sold: 3 },
+  { id: 8215, br: 'Angus', cat: 'ternero Angus', farm: 'Tres Talas', dep: 'Durazno', in: '2026-12-18', kg0: 236, own: 0, sold: 6 },
+  { id: 8230, br: 'Careta', cat: 'ternera cruza careta', farm: 'El Ombú Chico', dep: 'Salto', in: '2026-12-15', kg0: 218, own: 0, sold: 0 },
+  { id: 8231, br: 'Angus', cat: 'ternera Angus', farm: 'El Ombú Chico', dep: 'Salto', in: '2026-12-15', kg0: 224, own: 0, sold: 9 },
+  { id: 8302, br: 'Hereford', cat: 'novillito Hereford', farm: 'La Criolla', dep: 'Tacuarembó', in: '2026-12-20', kg0: 268, own: 0, sold: 1 },
+  { id: 8307, br: 'Careta', cat: 'novillito cruza careta', farm: 'La Criolla', dep: 'Tacuarembó', in: '2026-12-20', kg0: 274, own: 0, sold: 5 }
+];
+const OLD = { id: 1956, br: 'Angus', in: '2025-05-28', kg0: 241 };
+const cap = (s) => s[0].toUpperCase() + s.slice(1);
+
+class Component extends DCLogic {
+  constructor(p) {
+    super(p);
+    const old = D('2026-11-18');
+    const moves = HERD.filter((a) => a.own).map((a) => ({ t: 'Compra de ' + a.own + ' tokens del #' + a.id, at: D(a.in), v: -a.own * cost10(a) / 10 }));
+    moves.push({ t: 'Venta del #1956, 3 tokens', at: old, v: 3 * settle(OLD, kgAt(OLD, old), FAT * idx(old)).net / 10 });
+    moves.push({ t: 'Compra de 3 tokens del #1956', at: D(OLD.in), v: -3 * cost10(OLD) / 10 });
+    this.state = { view: 'home', from: 'home', herd: HERD.map((a) => ({ ...a, cost: a.own * cost10(a) / 10 })), cash: 1240, sel: 3381, qty: 1, filter: 'Todos', p: FAT, k: OUT, hover: null, moves: moves.sort((a, b) => b.at - a.at), rc: null, bought: false };
+  }
+  open(id, from) { this.setState({ view: 'animal', sel: id, from, qty: 1, p: FAT, k: OUT, bought: false }); }
+  deco(a, from) {
+    const v = nowVal(a, NOW) * a.own, g = v - a.cost, b = BR[a.br], kg = kgAt(a, NOW);
+    return { short: '#' + a.id, tag: '858 0000 4127 ' + a.id, breed: cap(a.cat), farm: a.farm, dep: a.dep, own: a.own, coat: b[0], face: b[1], nose: b[2],
+      kgT: num(kg) + ' kg', entryT: a.kg0 + ' kg', entryD: dmy(D(a.in)), sale: my(saleT(a)), prog: Math.min(100, (kg - a.kg0) / (OUT - a.kg0) * 100) + '%',
+      val: usd(v), costT: usd(a.cost), gainT: (g < 0 ? '−' : '+') + num(Math.abs(g / (a.cost || 1) * 100), 1) + '%', gc: g < 0 ? '#a01c1c' : '#2f5d1c',
+      left: 10 - a.sold, price: usd(cost10(a) / 10, 2), pips: Array.from({ length: 10 }, (_, i) => ({ c: i < 10 - a.sold ? '#7a2a17' : '#e3dad6' })), open: () => this.open(a.id, from) };
+  }
+  renderVals() {
+    const s = this.state, own = s.herd.filter((a) => a.own > 0), go = (view) => () => this.setState({ view, bought: false });
+    const total = own.reduce((t, a) => t + nowVal(a, NOW) * a.own, 0), cost = own.reduce((t, a) => t + a.cost, 0), g = total - cost;
+    const N = 52, t0 = D('2025-12-25'), pts = [];
+    for (let i = 0; i <= N; i++) { const t = t0 + (NOW - t0) * i / N; let v = 0, c = 0; own.forEach((a) => { if (D(a.in) <= t) { v += nowVal(a, t) * a.own; c += a.cost; } }); pts.push({ t, v, c }); }
+    const max = Math.max(1, ...pts.map((p) => Math.max(p.v, p.c))) * 1.05, X = (i) => i / N * 100, Y = (v) => 100 - v / max * 100;
+    const line = (k) => pts.map((p, i) => (i ? 'L' : 'M') + X(i).toFixed(2) + ' ' + Y(p[k]).toFixed(2)).join(' ');
+    const valD = line('v'), h = s.hover == null ? null : pts[s.hover];
+    const a = s.herd.find((x) => x.id === s.sel), an = this.deco(a, s.from), unit = cost10(a) / 10, left = 10 - a.sold;
+    const st = settle(a, s.k, s.p), c10 = cost10(a), months = Math.max(1, Math.round((s.k - a.kg0) / GAIN / 30.44)), pct = (st.net / c10 - 1) * 100;
+    const pc = (v) => Math.max(0, v / st.gross * 100) + '%';
+    const enough = s.cash >= unit * s.qty;
+    const tr = [{ at: NOW - 6 * DAY, t: 'Peso actualizado: ' + num(kgAt(a, NOW - 6 * DAY)) + ' kg', x: 'Lectura de la caravana en balanza electrónica.', s: 'balanza del campo, auditor externo' }];
+    if (NOW - D(a.in) > 40 * DAY) tr.push({ at: NOW - 25 * DAY, t: 'Conteo físico del lote', x: 'Todas las caravanas leídas. El lote coincide con el registro oficial.', s: 'veterinario independiente' });
+    tr.push({ at: D(a.in) + DAY, t: 'Se emiten 10 tokens', x: 'Valor escritural de registro descentralizado, Ley 20.345. Recién cuando el animal figura a nombre del fideicomiso.', s: 'fiduciario y registro descentralizado' },
+      { at: D(a.in), t: 'Llega a ' + a.farm + ', ' + a.dep, x: 'Guía de propiedad y tránsito a nombre del fideicomiso.', s: 'SNIG, Ministerio de Ganadería' },
+      { at: D(a.in) - 2 * DAY, t: 'Compra del animal', x: a.kg0 + ' kg en pie, revisado y con cobertura de mortandad.', s: 'escritorio rural y aseguradora' },
+      { at: D(a.in) - 210 * DAY, t: 'Nacimiento y caravana', x: 'Número ' + an.tag + '.', s: 'SNIG, Ministerio de Ganadería' });
+    const trace = tr.filter((x, i) => i || x.at > D(a.in) + DAY).sort((x, y) => y.at - x.at).map((x) => ({ ...x, d: dm(x.at) }));
+    const nxt = own.length ? my(Math.min(...own.map(saleT))) : 'sin fecha';
+    const setN = (k) => (e) => this.setState({ [k]: parseFloat(e.target.value) });
+    const F = ['Todos', 'Hereford', 'Angus', 'Careta'];
+    return {
+      isHome: s.view === 'home', isMarket: s.view === 'market', isAnimal: s.view === 'animal', isMoves: s.view === 'moves', isSold: s.view === 'sold',
+      tabs: [['home', 'Mi tropa'], ['market', 'Mercado'], ['moves', 'Movimientos']].map(([k, name]) => { const on = s.view === k || (s.view === 'animal' && s.from === k); return { name, on, go: go(k), bg: on ? '#ffffff' : 'transparent', fg: on ? '#7a2a17' : '#ffffff' }; }),
+      cash: usd(s.cash), total: usd(total), gainText: own.length ? (g < 0 ? '−' : '+') + usd(Math.abs(g)) + ' (' + num(Math.abs(g / cost * 100), 1) + '%) sobre ' + usd(cost) + ' que pusiste' : 'Todavía no tenés animales',
+      tokCount: own.reduce((t, x) => t + x.own, 0), aniCount: own.length, kgMine: num(own.reduce((t, x) => t + kgAt(x, NOW) * x.own / 10, 0)) + ' kg', nextSale: nxt,
+      hoverText: h ? dmy(h.t) + ': vale ' + usd(h.v) + ', pusiste ' + usd(h.c) : 'Últimos 12 meses, animales que tenés hoy',
+      valD, costD: line('c'), areaD: valD + ' L 100 100 L 0 100 Z', hairD: s.hover == null ? 'M 0 0' : 'M ' + X(s.hover) + ' 0 L ' + X(s.hover) + ' 100',
+      chartMove: (e) => { const r = e.currentTarget.getBoundingClientRect(), i = Math.max(0, Math.min(N, Math.round((e.clientX - r.left) / r.width * N))); if (i !== s.hover) this.setState({ hover: i }); }, chartLeave: () => this.setState({ hover: null }),
+      mine: own.map((x) => this.deco(x, 'home')),
+      market: s.herd.filter((x) => x.sold < 10 && (s.filter === 'Todos' || x.br === s.filter)).map((x) => this.deco(x, 'market')),
+      filters: F.map((name) => ({ name, on: s.filter === name, go: () => this.setState({ filter: name }), bg: s.filter === name ? '#7a2a17' : '#ffffff', fg: s.filter === name ? '#ffffff' : '#7a2a17' })),
+      an, trace, back: go(s.from), goHome: go('home'), goMarket: go('market'), canBuy: left > 0 && !s.bought, isMine: a.own > 0, justBought: s.bought,
+      qty: s.qty + (s.qty === 1 ? ' token' : ' tokens'), share: s.qty * 10 + '%', less: () => this.setState({ qty: Math.max(1, s.qty - 1) }), more: () => this.setState({ qty: Math.min(left, s.qty + 1) }),
+      feeIn: usd(unit * s.qty * IN / (1 + IN), 2), buyTotal: usd(unit * s.qty, 2), buyLabel: enough ? 'Comprar' : 'Saldo insuficiente', buyBg: enough ? '#ffc81f' : '#e3dad6',
+      buy: () => { if (!enough) return; const v = unit * s.qty; this.setState({ cash: s.cash - v, bought: true, qty: 1, herd: s.herd.map((x) => x.id === a.id ? { ...x, own: x.own + s.qty, sold: x.sold + s.qty, cost: x.cost + v } : x), moves: [{ t: 'Compra de ' + s.qty + (s.qty === 1 ? ' token' : ' tokens') + ' del #' + a.id, at: NOW, v: -v }, ...s.moves] }); },
+      setP: setN('p'), setK: setN('k'),
+      sim: { p: s.p, k: s.k, pT: usd(s.p, 2), kT: s.k + ' kg', tok: usd(st.net / 10, 2),
+        verdict: 'El token costó ' + usd(unit, 2) + ' al emitirse. ' + (pct < 0 ? 'Perdés ' : 'Ganás ') + num(Math.abs(pct), 1) + '% en unos ' + months + ' meses desde que entró al campo.',
+        rows: [['Venta al frigorífico', st.gross, 0, '#1c1310', 600], ['Productor: 45% de los kilos ganados', -st.prod, st.gross - st.prod, '#b98a7c', 400], ['Flete, comisión de venta e impuestos', -st.exp, st.gross - st.prod - st.exp, '#b98a7c', 400], ['Tropa: 10% de la ganancia', -st.fee, st.net, '#b98a7c', 400], ['Para los 10 tokens', st.net, 0, '#7a2a17', 600]].map(([n, v, l, c, fw]) => ({ n, v: usd(v), l: pc(l), w: pc(Math.abs(v)), c, fw })) },
+      sell: () => { const pay = st.net * a.own / 10, d = pay - a.cost; this.setState({ view: 'sold', bought: false, cash: s.cash + pay, herd: s.herd.map((x) => x.id === a.id ? { ...x, own: 0, sold: 10, cost: 0 } : x), moves: [{ t: 'Venta del #' + a.id + ', ' + a.own + (a.own === 1 ? ' token' : ' tokens'), at: NOW, v: pay }, ...s.moves],
+        rc: { short: '#' + a.id, pay: usd(pay), res: 'Pusiste ' + usd(a.cost) + '. ' + (d < 0 ? 'Perdiste ' : 'Ganaste ') + usd(Math.abs(d)) + '. Ya está en tu saldo.', rows: [['Venta: ' + s.k + ' kg a ' + usd(s.p, 2) + ' en 4ª balanza', st.gross, 600], ['Productor', -st.prod, 400], ['Flete, comisión e impuestos', -st.exp, 400], ['Tropa', -st.fee, 400], ['Neto del animal', st.net, 600], ['Tus ' + a.own + ' de 10 tokens', pay, 600]].map(([n, v, fw]) => ({ n, v: usd(v), fw })) } }); },
+      rc: s.rc || { short: '', pay: '', res: '', rows: [] },
+      moves: s.moves.map((m) => ({ t: m.t, d: dmy(m.at), v: (m.v < 0 ? '−' : '+') + usd(Math.abs(m.v)), c: m.v < 0 ? '#1c1310' : '#2f5d1c' }))
+    };
+  }
+}
+
+const app = new Component();
+draw();
+</script>
+</body>
+</html>
